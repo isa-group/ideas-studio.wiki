@@ -11,3 +11,99 @@ IDEAS is designed to be deployed independently to the language modules. Each lan
 4. MySQL. You can use XAMPP.
 5. SourceTree.
 
+# Installation
+Follow this guide to setup IDEAS environment in your system.
+
+1.  **Git and Sourcetree**:
+
+   The first thing you have to do is to install [Sourcetree](https://www.sourcetreeapp.com/). It's an easy and intuitive way to work with git repositories. Clone the IDEAS required project repositories below:
+    *  ideas-studio: https://github.com/isa-group/ideas-studio.git
+    *  ideas-repo: https://github.com/isa-group/ideas-repo.git
+
+    Checkout the **master** and **develop** branches. If you have any questions, check the guide [Sourcetree](https://www.sourcetreeapp.com/) available in section guides.
+
+2.  **Java**:
+
+    A version of the JDK (JRE is not valid) is required. If you don't have it yet, can download and install it from http://www.oracle.com/technetwork/java/javase/downloads/index.html.
+    To set the use JDK instead of JRE in Eclipse:
+    1.  Go to Eclipse preferences
+    2.  In the left pane: `Java> Installed JREs`
+    3.  Add JDK using the installation directory
+    4. Make sure that you have checked JDK and **uncheck** JREs.
+
+3.  **Eclipse**:
+
+    1.  Once we have all the necessary products, we proceed to import it into Eclipse. Install Eclipse for Java EE Developers version. It will save a lot of time. At least it would be necessary to have a maven plugin for Eclipse, eg: m2e - Maven Eclipse Integration.
+    2.  Import projects: 
+        `Import > Maven > Maven Existing Projects`
+    3.  When you import each project conducted a mvn install:
+        Right click on the `Project > Run As > Maven install`
+
+4.  **Tomcat and MySQL**:
+
+    We will need to install a MySQL server so a simple option would be to install XAMPP that comes with Tomcat v7. You can also install Tomcat separately.
+
+    You need to configure the server to work under **SSL** on port 8181, because IDEAS uses https protocol. To do this, follow the "Quick Start" guide as follows: https://tomcat.apache.org/tomcat-7.0-doc/ssl-howto.html
+
+    **Note**: Important: Avoid having to configure more advanced settings and use the password "changeit" for both the certificate and keys store.
+
+5. **Database configuration**:
+
+   1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "ideasAdmin" and "1d3454dm1n". ideas-studio is configured by default with these example values.
+
+   2.  If you need, change the database settings by changing the database parameters specified by `ideas-studio > pom.xml` using properties:
+
+   ```xml
+   <application.mysqlDB>ideas</application.mysqlDB>
+   <application.mysqlUser>ideasAdmin</application.mysqlUser>
+   <application.mysqlPass>1d3454dm1n</application.mysqlPass>
+   ```
+
+   If you doesn't want to specify these values like a `pom.xml` properties, you can also customize these values in: `ideas-studio > src > main > webapp > WEB-INF > config > data.xml`
+
+   ```xml
+   <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"
+	destroy-method="close">
+	<property name="driverClass" value="com.mysql.jdbc.Driver" />
+	<property name="jdbcUrl" value="jdbc:mysql://localhost:3306/${application.mysqlDB}" />
+	<property name="user" value="${application.mysqlUser}" />
+	<property name="password" value="${application.mysqlPass}" />
+    </bean>
+   ```
+
+   3. Create the database user with his respectively password, and give him privilege to access and modify the database.
+
+   4. Create ideas database basic schema by importing [ideas_db_dump.sql](http://clinker.isagroup.es/redmine/attachments/download/27/ideas_db_dump.sql).
+
+6.  **Deploy**:
+
+    To deploy the application, you need to:
+
+    1.  Create a Tomcat server on Eclipse, if it is the first time, you will need to reference Tomcat installation path.
+
+    2.  Add the required projects you have cloned to Tomcat server:
+        * ideas-studio
+        * ideas-repo
+
+    3.  We recommend you to configure your **PermGen**:
+
+        1.  In Eclipse, go to `Run > Run Configurations`
+        2.  Select Tomcat server.
+
+        3.  Open "Arguments" tab and add into "VM arguments":
+
+            `-Xms512m -Xmx1024m -XX:MaxPermSize=256m`
+
+        4.  Press "Apply".
+
+        At this point, you are ready to run Tomcat server, and deploy ideas-studio and ideas-repo.
+
+    4.  Press "Start the server".
+
+    5.  Once the server was successfully deployed, access `https://localhost:8181/IDEAS` to view the application workbench.
+
+## Video tutorial
+You can also take a look on these videos for more detailed explanation about IDEAS installation:
+
+* [Part 1/2](https://youtu.be/fX0qiAnmxN4)
+* [Part 2/2](https://youtu.be/pFRMX8uwWEM)
