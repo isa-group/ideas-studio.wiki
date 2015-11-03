@@ -32,7 +32,7 @@ This file will be used by the release manager to check if all tests execution we
 
 ### Resolving bugs
 
-All bugs must be solved in the same way as a [feature](https://github.com/isa-group/ideas-studio/wiki/_new#new-features)
+All bugs must be solved in the same way as a [feature](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#new-features)
 
 
 ## Release Manager
@@ -58,7 +58,7 @@ If the file contains any changes, make sure everything is working properly and t
 
 Follow the steps below to deploy the release:
 
-1. Connect to remote by SSH using your user and password. For Windows, you can use "PuTTY":http://www.putty.org/, and for UNIX systems you can use the Console.
+1. Connect to remote by SSH using your user and password. For Windows, you can use [PuTTY](http://www.putty.org/), and for UNIX systems you can use the Console.
 <pre>
 $ ssh &lt;user&gt;@labs.isa.us.es
 </pre>
