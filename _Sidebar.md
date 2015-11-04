@@ -5,6 +5,6 @@
   * [Video tutorial](https://github.com/isa-group/ideas-studio/wiki#video-tutorial)
 * [Configuration](https://github.com/isa-group/ideas-studio/wiki#configuration)
   * [Database](https://github.com/isa-group/ideas-studio/wiki#database)
-  * [New language module to deploy](https://github.com/isa-group/ideas-studio/wiki#new-language-module-to-deploy)
+  * [Language module](https://github.com/isa-group/ideas-studio/wiki#language-module)
   * [Login Social](https://github.com/isa-group/ideas-studio/wiki#login-social)
   * [Confirmation Email](https://github.com/isa-group/ideas-studio/wiki#confirmation-email)
