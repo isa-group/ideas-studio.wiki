@@ -1,5 +1,5 @@
 # Introduction
-IDEAS is a Java application environment made up of three projects: ideas-studio, ideas-base-module and ideas-repo. These projects collect all the functionality of file management, users, etc., and they are ready to connect with modules containing different languages.
+IDEAS is a Java application environment made up of three projects: [ideas-studio](https://github.com/isa-group/ideas-studio), [ideas-base-module](https://github.com/isa-group/ideas-base-module) and [ideas-repo](https://github.com/isa-group/ideas-repo). These projects collect all the functionality of file management, users, etc., and they are ready to connect with modules containing different languages.
 
 ## Design
 IDEAS is designed to be deployed independently to the language modules. Each language module is a standalone web application that provide a REST API that makes use of IDEAS.
@@ -163,7 +163,7 @@ or by changing these values directly into the Spring bean in :
 # User Guide
 Here you can find some basic uses of IDEAS.
 
-## Create a workspace
+## How to create a workspace
 To start using IDEAS workbench, first you will need to create a workspace. To do that, follow the steps below:
 
 1.  Click on the top menu icon on the left. It will display the currently available workspaces.
@@ -171,7 +171,7 @@ To start using IDEAS workbench, first you will need to create a workspace. To do
 3.  Insert the workspace name into the modal window and click on "Create". 
 4.  Your new workspace will be created and loaded.
 
-## Create a project
+## How to create a project
 Follow the steps below to create a project into a workspace:
 
 1.  Go to the workspace you want to create the project by accessing the top left menu icon.
@@ -179,7 +179,7 @@ Follow the steps below to create a project into a workspace:
 3.  Create a new project: `Menu ("+") > Create Project`. A modal window will appear.
 4.  Insert the project name into the modal window and click on "Create".
 
-## Create a file
+## How to create a file
 Follow the steps below to create a file into a project:
 
 1.  Select which project you want to create the file.
