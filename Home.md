@@ -5,11 +5,11 @@ IDEAS is an application made up of two projects: ideas-studio and ideas-repo. Th
 IDEAS is designed to be deployed independently to the language modules. Each language module is a standalone web application that provide a REST API that makes use of IDEAS.
 
 # Requirements
-1. Java JDK 6 or 7. JRE won’t work. You will need JDK for developing with Maven.Developers.
-2. Eclipse for Java EE.
-3. Tomcat 7. You can also use XAMPP. It is important to use this version.
-4. MySQL. You can use XAMPP.
-5. SourceTree.
+1. [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) JDK 6 or 7. JRE won’t work. You will need JDK for developing with Maven.Developers.
+2. [Eclipse](http://www.eclipse.org/downloads/) for Java EE.
+3. Tomcat 7 (**don't** use a higher or lower version). You can also use [XAMPP](https://www.apachefriends.org/es/download.html) if you are using Windows.
+4. MySQL. You can use [XAMPP](https://www.apachefriends.org/es/download.html).
+5. [SourceTree](https://www.sourcetreeapp.com/).
 
 # Installation
 Follow this guide to setup IDEAS environment in your system.
