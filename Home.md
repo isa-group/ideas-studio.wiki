@@ -24,8 +24,10 @@ Follow this guide to setup IDEAS environment in your system.
 
 2.  **Java**:
 
-    A version of the JDK (JRE is not valid) is required. If you don't have it yet, can download and install it from http://www.oracle.com/technetwork/java/javase/downloads/index.html.
+    A version of the JDK (JRE is **not valid**) is required. If you don't have it yet, can [download](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and install it.
+    
     To set the use JDK instead of JRE in Eclipse:
+
     1.  Go to Eclipse preferences
     2.  In the left pane: `Java> Installed JREs`
     3.  Add JDK using the installation directory
