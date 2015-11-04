@@ -8,3 +8,7 @@
   * [Language module](https://github.com/isa-group/ideas-studio/wiki#language-module)
   * [Login Social](https://github.com/isa-group/ideas-studio/wiki#login-social)
   * [Confirmation Email](https://github.com/isa-group/ideas-studio/wiki#confirmation-email)
+* [User Guide](https://github.com/isa-group/ideas-studio/wiki#user-guide)
+  * [Create a workspace](https://github.com/isa-group/ideas-studio/wiki#create-a-workspace)
+  * [Create a project](https://github.com/isa-group/ideas-studio/wiki#create-a-project)
+  * [Create a file](https://github.com/isa-group/ideas-studio/wiki#create-a-file)
