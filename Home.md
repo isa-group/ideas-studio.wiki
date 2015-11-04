@@ -113,9 +113,9 @@ You can also take a look on these videos for more detailed explanation about IDE
 
 The expected configuration for the database is specified in the `ideas-studio > src > main > resources > META-INF > persistence.xml`. The first time you execute IDEAS you can uncomment generation lines to create the tables in the database, or import the [ideas_db_dump.sql](http://clinker.isagroup.es/redmine/attachments/download/27/ideas_db_dump.sql) into the database.
 
-## New language module to deploy
+## Language module
 
-To configure the application with a new module:
+To configure the application with a module:
 
 1.  Open the studio configuration file `ideas-studio > src > main > webapp > WEB-INF > config > studio-configuration.json`.
 
