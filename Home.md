@@ -49,9 +49,9 @@ Follow this guide to setup IDEAS environment in your system.
 
 5. **Database configuration**:
 
-   1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "ideasAdmin" and "1d3454dm1n". ideas-studio is configured by default with these example values.
+    1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "ideasAdmin" and "1d3454dm1n". ideas-studio is configured by default with these example values.
 
-   2.  If you need, change the database settings by changing the database parameters specified by `ideas-studio > pom.xml` using properties:
+    2.  If you need, change the database settings by changing the database parameters specified by `ideas-studio > pom.xml` using properties:
 
    ```xml
    <application.mysqlDB>ideas</application.mysqlDB>
@@ -59,21 +59,20 @@ Follow this guide to setup IDEAS environment in your system.
    <application.mysqlPass>1d3454dm1n</application.mysqlPass>
    ```
 
-   If you doesn't want to specify these values like a `pom.xml` properties, you can also customize these values in: `ideas-studio > src > main > webapp > WEB-INF > config > data.xml`
+    If you doesn't want to specify these values like a `pom.xml` properties, you can also customize these values in: `ideas-studio > src > main > webapp > WEB-INF > config > data.xml`
 
-   ```xml
-   <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"
-	destroy-method="close">
-	<property name="driverClass" value="com.mysql.jdbc.Driver" />
-	<property name="jdbcUrl" value="jdbc:mysql://localhost:3306/${application.mysqlDB}" />
-	<property name="user" value="${application.mysqlUser}" />
-	<property name="password" value="${application.mysqlPass}" />
+    ```xml
+    <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+        <property name="driverClass" value="com.mysql.jdbc.Driver" />
+        <property name="jdbcUrl" value="jdbc:mysql://localhost:3306/${application.mysqlDB}" />
+        <property name="user" value="${application.mysqlUser}" />
+        <property name="password" value="${application.mysqlPass}" />
     </bean>
-   ```
+    ```
 
-   3. Create the database user with his respectively password, and give him privilege to access and modify the database.
+    3. Create the database user with his respectively password, and give him privilege to access and modify the database.
 
-   4. Create ideas database basic schema by importing [ideas_db_dump.sql](http://clinker.isagroup.es/redmine/attachments/download/27/ideas_db_dump.sql).
+    4. Create ideas database basic schema by importing [ideas_db_dump.sql](http://clinker.isagroup.es/redmine/attachments/download/27/ideas_db_dump.sql).
 
 6.  **Deploy**:
 
@@ -107,3 +106,56 @@ You can also take a look on these videos for more detailed explanation about IDE
 
 * [Part 1/2](https://youtu.be/fX0qiAnmxN4)
 * [Part 2/2](https://youtu.be/pFRMX8uwWEM)
+
+# Configuration
+
+## Database
+
+The expected configuration for the database is specified in the `ideas-studio > src > main > resources > META-INF > persistence.xml`. The first time you execute IDEAS you can uncomment generation lines to create the tables in the database, or import the [ideas_db_dump.sql](http://clinker.isagroup.es/redmine/attachments/download/27/ideas_db_dump.sql) into the database.
+
+## New language module to deploy
+
+To configure the application with a new module:
+
+1.  Open the studio configuration file `ideas-studio > src > main > webapp > WEB-INF > config > studio-configuration.json`.
+
+    **Note:** if you are contributing on this project you should **never** modify the "studio-configuration.json" file. Instead of that, you must **create** a "develop-configuration.json" on the same path and with the same structure of the studio configuration file. The "studio-configuration.json" should be only modified by a release manager. For more information, please, check the [Development Policy](https://github.com/isa-group/ideas-studio/wiki/Development-Policy) section.
+
+2.  Add a new line with the key value pair "id: uri" into "languages", indicating the module configuration values. For example, if you want to deploy the iAgree Template Language module, add the lines below:
+
+    ```json
+    {
+        languages: {
+            "iagree-template-language": "/ideas-iagree-template-language"
+        }
+    }
+    ```
+
+    If you don't know which "id: uri" to add, you can find these values in `"ideas-module-name" > src > main > webapp > WEB-INF > classes > language_manifest.json`. The "uri" value correspond to the name of the generated language module `.war` file.
+
+## Login Social
+
+You can find the necessary information to authenticate with Facebook, Twitter and Google in the `ideas-studio > src > main > resources > social.properties` file. By default, they are configured to work with IDEAS APIs. If you want to set up a social login for a new application, it is necessary to create social profiles in these three applications and modify the `consumerKey` and `consumerSecret`.
+
+## Confirmation Email
+
+To register user into IDEAS using register form (without social login), an confirmation email will be sent to the user.
+
+To customize the e-mail messages, modify `ideas-studio > src > main > resources > email.properties`.
+
+You can also customize the configuration base url link sent by email modifying the **pom.xml** properties below:
+
+```xml
+<mail.link.baseURI>https://labs.isa.us.es</mail.link.baseURI>
+<mail.link.port>8181</mail.link.port>
+<mail.link.app>IDEAS</mail.link.app>
+```
+
+or by changing these values directly into the Spring bean in :
+
+```xml
+<bean class="es.us.isa.ideas.app.mail.ConstantCustomizer">
+    <property name="key" value="$confirmationUrl"/>
+    <property name="value" value="${mail.link.baseURI}:${mail.link.port}/${mail.link.app}/confirm/"/>
+</bean>
+```
