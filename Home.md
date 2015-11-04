@@ -1,5 +1,5 @@
 # Introduction
-IDEAS is an application made up of two projects: ideas-studio and ideas-repo. These projects collect all the functionality of editing, file management, users, etc., and they are ready to connect with modules containing different languages.
+IDEAS is a Java application environment made up of three projects: ideas-studio, ideas-base-module and ideas-repo. These projects collect all the functionality of file management, users, etc., and they are ready to connect with modules containing different languages.
 
 ## Design
 IDEAS is designed to be deployed independently to the language modules. Each language module is a standalone web application that provide a REST API that makes use of IDEAS.
