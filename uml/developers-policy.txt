@@ -36,7 +36,7 @@ rnote over "feature/#224-title" #aqua: (5) Run integration-tests
 rnote over "feature/#224-title" #aqua: (6) Commit tests results
 
 note left of "feature/#224-title" #FFAAAA
-    (7.1) Don't delete 
+    (7) Don't delete 
     the branch!
 end note
 
