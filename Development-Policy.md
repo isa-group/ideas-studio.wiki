@@ -16,7 +16,7 @@ If you still do not have the iAgree and HTML IDEAS modules installed, follow the
 
 ### New features
 
-!{width:75%}develpolicy-dev_ideasapp.png!
+![developers policy diagram](https://github.com/isa-group/ideas-studio/raw/gh-pages/img/dev-policy.png)
 [[DiagramDevDetails]]
 
 1. Create a *new issue* in IDEAS' wiki, for example _#224_, with `open` status and describe all the new features that will be available.
