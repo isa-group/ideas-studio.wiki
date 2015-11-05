@@ -45,7 +45,9 @@ note left of "feature/#224-title" #FFAAAA
     the branch!
 end note
 
-"feature/#224-title" -> LocalDevelop: git flow feature finish #224-title\nCommit message: "Fixes #224"
+note over "feature/#224-title" #B7FFBD: Commit message: "Fixes #224"
+
+"feature/#224-title" -> LocalDevelop: git flow feature finish #224-title
 
 LocalDevelop -> Develop: push
 
