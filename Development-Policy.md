@@ -17,10 +17,10 @@ If you still do not have the iAgree and HTML IDEAS modules installed, follow the
 ### New features
 
 ![developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/img/dev-policy.png)
-[Developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/developers-policy.txt)
+[Developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/dev-policy.txt)
 
-1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) in GitHub and describe the feature that will be available. Copy the #id of the issue (i.e. #224).
-2. Start a *new feature* branch on _git_ (using [[IDEAS-Studio_policies#IDEAS-Studio-Policies|git-flow]]) with the corresponding name pattern _#id-title_.
+1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) in GitHub and describe the feature that will be available. [Link](https://guides.github.com/features/issues/#filtering) this issue to the current milestone. Copy the #id of the issue (i.e. #224).
+2. If you decide to work on this feature/bug, [assign it](https://guides.github.com/features/issues/#filtering) to you.
 Develop and commit all changes into this branch *referencing* the commit messages with the "#<featureID>", in this case `#224`.
 While you are developing, be aware of _develop_ remote branch updates by merging them into your branch. If there is any conflict, resolve it.
 3. Execute _ideas-app_ [[IDEAS-Studio_policies#Integration tests|integration-tests]] by using the run configuration set up previously.
