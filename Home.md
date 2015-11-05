@@ -255,19 +255,19 @@ Nowadays, we haven't found yet whence the problem comes. But we know that you ca
 1.  Executing `mvn clean install`
 2.  Re-deploy IDEAS.
 
-#  Eclipse and Maven
+##  Eclipse and Maven
 
-##  Eclipse doesn't display correctly the Web application even though everything seems to be well configured
+###  Eclipse doesn't display correctly the Web application even though everything seems to be well configured
 
 -  In the servers tab, right-click on the server:
    -  Clean.
    -  Clean deploy.
 -  In preferences/.../runtime environment > remove the used server.
 -  Clean Maven project.
--  In the project properties, go to deployment asembly > Delete "maven dependences" and other projects (CAUTION: only dependency projects, no one else).
+-  In the project properties, go to deployment assembly > Delete "maven dependences" and other projects (CAUTION: only dependency projects, no one else).
 -  Close and re-open Eclipse.
 -  Run Maven update in your project.
 -  Run Maven install.
--  Check again deploy asembly that is in Maven Dependencies. If they are missing, add them.
+-  Check again deploy assembly that is in Maven Dependencies. If they are missing, add them.
 -  Add new server (Servers tab) add the necessary projects.
 -  If necessary, change the configuration in server.xml to accept SSL on port 8181.
