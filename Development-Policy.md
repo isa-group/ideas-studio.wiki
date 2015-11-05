@@ -16,8 +16,8 @@ If you still do not have the iAgree and HTML IDEAS modules installed, follow the
 
 ### New features
 
-![developers policy diagram](http://www.plantuml.com/plantuml/proxy?src=https://github.com/isa-group/ideas-studio/wiki/uml/developers-policy.txt)
-[Developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/uml/developers-policy.txt)
+![developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/img/dev-policy.png)
+[Developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/docs/developers-policy.txt)
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) in GitHub and describe the feature that will be available. Copy the #id of the issue (i.e. #224).
 2. Start a *new feature* branch on _git_ (using [[IDEAS-Studio_policies#IDEAS-Studio-Policies|git-flow]]) with the corresponding name pattern _#id-title_.
