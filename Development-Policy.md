@@ -37,9 +37,8 @@ All bugs must be solved in the same way as a [feature](https://github.com/isa-gr
 
 ## Release Manager
 
-!{width:75%}develpolicy-rm_ideasapp.png!
-
-[[DiagramRMDetails]]
+![release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/img/rm-policy.png)
+[Release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/rm-policy.txt)
 
 1. View every developer `src/test/QA/<featureID>-testresult.txt` new files with `resolved` status and *verify* none contain any failed test or any exception thrown.
   * If everything is ok, *start a new release* using [[IDEAS-Studio_policies#IDEAS-Studio-Policies|git-flow]] and go to step 2.
