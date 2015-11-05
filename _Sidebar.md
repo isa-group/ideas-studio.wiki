@@ -20,5 +20,5 @@
   * [Problems with Maven or display](https://github.com/isa-group/ideas-studio/wiki#problems-with-maven-or-display)
   * [No class or method errors found at runtime](https://github.com/isa-group/ideas-studio/wiki#no-class-or-method-errors-found-at-runtime)
   * [Projects problems](https://github.com/isa-group/ideas-studio/wiki#projects-problems)
-* [Eclipse and Maven](https://github.com/isa-group/ideas-studio/wiki#eclipse-and-maven)
-  * [Eclipse doesn't display correctly the Web application even though everything seems to be well configured](https://github.com/isa-group/ideas-studio/wiki#eclipse-doesnt-display-correctly-the-web-application-even-though-everything-seems-to-be-well-configured)
+  * [Eclipse and Maven](https://github.com/isa-group/ideas-studio/wiki#eclipse-and-maven)
+    * [Eclipse doesn't display correctly the Web application even though everything seems to be well configured](https://github.com/isa-group/ideas-studio/wiki#eclipse-doesnt-display-correctly-the-web-application-even-though-everything-seems-to-be-well-configured)
