@@ -1,5 +1,11 @@
 # Introduction
-IDEAS is a Java application environment made up of three projects: [ideas-studio](https://github.com/isa-group/ideas-studio), [ideas-base-module](https://github.com/isa-group/ideas-base-module) and [ideas-repo](https://github.com/isa-group/ideas-repo). These projects collect all the functionality of file management, users, etc., and they are ready to connect with modules containing different languages.
+IDEAS is a Java application environment made up of three projects: 
+
+*  ideas-studio : https://github.com/isa-group/ideas-studio.git
+*  ideas-base-module : https://github.com/isa-group/ideas-base-module.git
+*  ideas-repo : https://github.com/isa-group/ideas-repo.git
+
+These projects collect all the functionality of file management, users, etc., and they are ready to connect with modules containing different languages.
 
 ## Design
 IDEAS is designed to be deployed independently to the language modules. Each language module is a standalone web application that provide a REST API that makes use of IDEAS.
@@ -16,9 +22,7 @@ Follow this guide to setup IDEAS environment in your system.
 
 1.  **Git and Sourcetree**:
 
-   The first thing you have to do is to install [Sourcetree](https://www.sourcetreeapp.com/). It's an easy and intuitive way to work with git repositories. Clone the IDEAS required project repositories below:
-    *  ideas-studio: https://github.com/isa-group/ideas-studio.git
-    *  ideas-repo: https://github.com/isa-group/ideas-repo.git
+   The first thing you have to do is to install [Sourcetree](https://www.sourcetreeapp.com/). It's an easy and intuitive way to work with git repositories. Clone [ideas-studio](https://github.com/isa-group/ideas-studio.git) and [ideas-repo](https://github.com/isa-group/ideas-repo.git) repositories. In this step, [ideas-base-module](https://github.com/isa-group/ideas-base-module.git) is not required, because is only used to deploy modules.
 
     Checkout the **master** and **develop** branches. If you have any questions, check the guide [Sourcetree](https://www.sourcetreeapp.com/) available in section guides.
 
