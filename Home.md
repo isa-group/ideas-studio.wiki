@@ -33,7 +33,7 @@ Follow this guide to setup IDEAS environment in your system.
     To set the use JDK instead of JRE in Eclipse:
 
     1.  Go to Eclipse preferences
-    2.  In the left pane: `Java> Installed JREs`
+    2.  In the left panel: `Java> Installed JREs`
     3.  Add JDK using the installation directory
     4. Make sure that you have checked JDK and **uncheck** JREs.
 
