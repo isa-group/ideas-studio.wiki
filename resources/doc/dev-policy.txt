@@ -29,21 +29,19 @@ note left of "feature/#224-title"
     (2) Assign this issue to you
 end note
 
-rnote over "feature/#224-title" #aqua: (3) Update develop-configuration
-
 rnote over "feature/#224-title": Work on the feature/bug
 ...
 
 Develop -> "feature/#224-title": pull
 
-rnote over "feature/#224-title" #aqua: (4) Resolve conflicts
-rnote over "feature/#224-title" #aqua: (5) Run tests
-rnote over "feature/#224-title" #aqua: (6) Add QA tests results
+rnote over "feature/#224-title" #aqua: (3) Resolve conflicts
+rnote over "feature/#224-title" #aqua: (4) Run tests
+rnote over "feature/#224-title" #aqua: (5) Add QA tests results
 
-note over "feature/#224-title" #B7FFBD: Commit message: "Fixes #224"
+note left of "feature/#224-title" #B7FFBD: Commit message:\n"Fixes #224"
 
 note left of "feature/#224-title" #FFAAAA
-    (7) Don't delete 
+    (6) Don't delete 
     the branch!
 end note
 
