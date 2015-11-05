@@ -141,7 +141,9 @@ To configure the application with a module:
 
 ## Login Social
 
-You can find the necessary information to authenticate with Facebook, Twitter and Google in the `ideas-studio > src > main > resources > social.properties` file. By default, they are configured to work with IDEAS APIs. If you want to set up a social login for a new application, it is necessary to create social profiles in these three applications and modify the `consumerKey` and `consumerSecret`.
+You can find the necessary information to authenticate with Facebook, Twitter and Google in the `ideas-studio > src > main > resources > social.properties` file. They are configured to work with IDEAS APIs by default.
+
+If you want to set up a social login for a new application, you will need to create social profiles in these three social applications and modify the `consumerKey` and `consumerSecret`.
 
 ## Confirmation Email
 
