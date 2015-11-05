@@ -193,3 +193,81 @@ Follow the steps below to create a file into a project:
 1.  Select which project you want to create the file.
 2.  Create a new project: `Menu ("+") > Create "language" file`. A modal window will appear.
 3.  Insert the file name into the modal window and click on "Create".
+
+# Developer Guide
+
+If you are developing on IDEAS, keep in mind this entire section. **(//TODO)**
+
+#  Troubleshooting
+
+##  SSL server
+Be careful to copy and paste things on Tomcat guide, because the guide configures the server on port 8443.
+
+##  PermGen
+
+To Solve this failure: 
+
+1.  In Eclipse, to go `Run Configurations`.
+2.  Select the Tomcat server.
+3.  Open the arguments tab.
+4.  In the "VM arguments" section add the following line:
+
+    `-Xms512m -Xmx1024m -XX: MaxPermSize = 256m`
+
+5.  Click on "Apply" and re-launch the server.
+
+##  Denied user access
+
+By default, a database user has access to all servers. This is specified by the symbol "%" in the "Server" column.
+In some cases it is necessary to indicate that the user explicitly has access to "localhost" server.
+
+##  Problems with Maven or display
+
+Sometimes Maven plugin for Eclipse does not behave well when you execute _mvn clean_ or _mvn install_ on a parent project, and it doesn't perform well the actions on children subprojects. 
+
+If that is your case, you solve it by:
+
+1.  Using the command line instead of the Maven plugin.
+2.  Perform a _mvn clean_ and/or _mvn install_ on subprojects directly.
+
+##  No class or method errors found at runtime
+
+Sometimes Maven/Eclipse don't add the a jar correctly, for example in iagree-commons. 
+
+You can solve it by:
+
+1.  Right-click on Eclipse embedded server 
+2.  Click on `Clean Tomcat Directory`.
+3.  Right-click on Eclipse embedded server again and click on `Clean ...`.
+
+## Projects problems
+
+If the project isn't recognize as a web project, please, check if the `Project Facet` is correctly configured. To do that:
+
+-  Right-click on the project, `Properties > Project Facets`
+
+## Problem with _converters_ to deploy-app Ideas
+
+We have detected an exception related to Spring converters when you try to deploy IDEAS application (not when you compile it).
+
+Nowadays, we haven't found yet whence the problem comes. But we know that you can solve it by: 
+
+1.  Executing `mvn clean install`
+2.  Re-deploy IDEAS.
+
+#  Eclipse and Maven
+
+##  Eclipse doesn't display correctly the Web application even though everything seems to be well configured
+
+-  In the servers tab, right-click on the server:
+   -  Clean.
+   -  Clean deploy.
+-  In preferences/.../runtime environment > remove the used server.
+-  Clean Maven project.
+-  In the project properties, go to deployment asembly > Delete "maven dependences" and other projects (CAUTION: only dependency projects, no one else).
+-  Close and re-open Eclipse.
+-  Run Maven update in your project.
+-  Run Maven install.
+-  Check again deploy asembly that is in Maven Dependencies. If they are missing, add them.
+-  Add new server (Servers tab) add the necessary projects.
+-  If necessary, change the configuration in server.xml to accept SSL on port 8181.
