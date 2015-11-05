@@ -40,12 +40,12 @@ rnote over "feature/#224-title" #aqua: (4) Resolve conflicts
 rnote over "feature/#224-title" #aqua: (5) Run tests
 rnote over "feature/#224-title" #aqua: (6) Add QA tests results
 
+note over "feature/#224-title" #B7FFBD: Commit message: "Fixes #224"
+
 note left of "feature/#224-title" #FFAAAA
     (7) Don't delete 
     the branch!
 end note
-
-note over "feature/#224-title" #B7FFBD: Commit message: "Fixes #224"
 
 "feature/#224-title" -> LocalDevelop: git flow feature finish #224-title
 
