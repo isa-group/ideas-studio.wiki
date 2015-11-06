@@ -48,7 +48,7 @@ Make sure everything is working properly and that these changes corresponds to t
 4. Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt`
 5. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
 6. Update version in `IDEAS-Studio/pom.xml`.
-7. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploy-ideas-pre-production) and check that everything works fine on remote. If everything is OK, [deploy the release](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release)
+7. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-pre-production) and check that everything works fine on remote. If everything is OK, [deploy the release](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release)
 8. Once you have finished the release, close this milestone and create the next milestone.
 9. *Inform* all developers about the new IDEAS release.
 
