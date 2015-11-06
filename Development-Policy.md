@@ -6,7 +6,7 @@ If this is your first time working with IDEAS-Studio, clone the IDEAS-Studio rep
 
 * Use [SourceTree](https://www.sourcetreeapp.com/) to handle repositories
 * Use [Eclipse IDE for Java EE Developers](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/marsr) to run _ideas-app_ tests.
-* For [[IDEAS-Studio_policies#Integration tests|integration-tests]]:
+* Required by IDEAS integration-tests:
   * **Install** [Firefox v32.0](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/32.0/) to run integration-tests, otherwise the automated tests won't run properly with `selenium` actual version.
   * **Deactivate** `Firefox` automatic updates: `Preferences > Advanced` and in `Firefox updates` section disable the automatic update.
   * **Execute** `maven clean install` on _ideas-iagree-language_ and _ideas-html-language_ before running these tests to have available the required modules for testing.
