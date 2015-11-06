@@ -12,3 +12,6 @@
   * [How to create a workspace](https://github.com/isa-group/ideas-studio/wiki/User-guide#how-to-create-a-workspace)
   * [How to create a project](https://github.com/isa-group/ideas-studio/wiki/User-guide#how-to-create-a-project)
   * [How to create a file](https://github.com/isa-group/ideas-studio/wiki/User-guide#how-to-create-a-file)
+
+***
+> Wiki version: **IDEAS v0.7**
