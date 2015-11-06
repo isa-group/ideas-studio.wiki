@@ -3,8 +3,6 @@
   * [Requirements](https://github.com/isa-group/ideas-studio/wiki#requirements)
   * [Installation](https://github.com/isa-group/ideas-studio/wiki#installation)
   * [Configuration](https://github.com/isa-group/ideas-studio/wiki#configuration)
-  * [User Guide](https://github.com/isa-group/ideas-studio/wiki#user-guide)
-  * [Developer Guide](https://github.com/isa-group/ideas-studio/wiki#developer-guide)
   * [Troubleshooting](https://github.com/isa-group/ideas-studio/wiki#troubleshooting)
 * [Development Policy](https://github.com/isa-group/ideas-studio/wiki/Development-Policy)
   * [Requirements](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#requirements)
