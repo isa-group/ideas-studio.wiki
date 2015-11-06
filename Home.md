@@ -168,10 +168,6 @@ or by changing these values directly into the Spring bean in :
 </bean>
 ```
 
-# Developer Guide
-
-If you are developing on IDEAS, keep in mind this entire section. **(//TODO)**
-
 #  Troubleshooting
 
 ##  SSL server
