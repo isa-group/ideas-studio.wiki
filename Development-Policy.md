@@ -48,9 +48,18 @@ Make sure everything is working properly and that these changes corresponds to t
 4. Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt`
 5. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
 6. Update version in `IDEAS-Studio/pom.xml`.
-7. [Deploy the release](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release) and check that everything works fine on remote.
+7. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploy-ideas-pre-production) and check that everything works fine on remote. If everything is OK, [deploy the release](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release)
 8. Once you have finished the release, close this milestone and create the next milestone.
 9. *Inform* all developers about the new IDEAS release.
+
+### Deploying IDEAS pre-production
+
+Follow the steps below to create IDEAS pre-production WAR:
+
+Create IDEAS-Preproduction war (ideasPre.war):
+<pre>mvn clean install -Dapplication.mysqlDB=ideasPre -Dapplication.mysqlUser=root -Dapplication.mysqlPass=C@isa.DRUPAL19$ -Dmail.link.app=ideas-pre -Dmail.link.baseURI=https://labs.isa.us.es -Dmail.link.port=8181 -Drepo_base_uri=/var/local/apache-tomcat-7.0.57/ideas-repo-pre/</pre>
+
+[Deploy this war](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release) as described below.
 
 ### Deploying the release
 
