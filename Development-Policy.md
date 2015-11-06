@@ -72,8 +72,8 @@ $ ssh &lt;user&gt;@labs.isa.us.es
 $ logIdeas
 </pre>
 Now you can see all server log notifications. You will use that to be sure that there is no error on server execution.
-3. Localise the `.war` files that have been modified for the new release.
-4. Connect to remote by FTP and overwrite these `.war` files in the path: `/var/local/apache-tomcat-x.x.x/webapps/`. Tomcat will hot deploy `.war` files.
+3. Localise the `.war` files that you want to deploy.
+4. Connect to remote by FTP and upload/overwrite these `.war` files in the path: `/var/local/apache-tomcat-x.x.x/webapps/`. Tomcat will hot deploy `.war` files.
 5. Check out if the server deployed all `.war` files. If not, you can force the server to deploy them all by restarting server. To do that:
   1. Open another SSH connection, like you did on the first step.
   2. Using this new SSH connection, execute: 
