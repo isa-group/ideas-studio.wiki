@@ -37,18 +37,20 @@ All bugs must be solved in the same way as a [feature](https://github.com/isa-gr
 ![release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/img/rm-policy.png)
 [Release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/rm-policy.txt)
 
-1. View every developer `src/test/QA/<featureID>-testresult.txt` new files with `resolved` status and *verify* none contain any failed test or any exception thrown.
-  * If everything is ok, *start a new release* using [[IDEAS-Studio_policies#IDEAS-Studio-Policies|git-flow]] and go to step 2.
-  * otherwise, set issue status into `re-opened` and *notify* the developer to update a new version of his `<featureID>-testresult.txt` file. Wait for the developer update and go back to step 1.
-2. Check if `studio-configuration.json` it's alright.
-If the file contains any changes, make sure everything is working properly and that these changes really makes sense in the new release.
-3. Run the local project that will be released and check that everything is fine by running the [[IDEAS-Studio_policies#Integration tests|integration-tests]]. Check test results.
-4. Add a _QA_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt`
-5. Update version in `IDEAS-Studio/pom.xml` and on its dependencies.
-6. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
-7. *Deploy* the release (see [[IDEAS-Studio_policies#Deploying the release|guide]]) and check that everything works fine on remote.
-8. *Finish release* using [[IDEAS-Studio_policies#IDEAS-Studio-Policies|git-flow]] and set issue status into `closed`.
-9. *Inform* all developers about the new release.
+Make sure that the corresponding milestone exists in GitHub.
+
+1. View every developer `src/test/QA/<featureID>-testresult.txt` files and *verify* none contain any failed test or any exception thrown.
+  * If everything is ok, *start a new release* and go to step 2.
+  * otherwise, re-open the corresponding issue and *notify* the developer.
+2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
+Make sure everything is working properly and that these changes corresponds to the new release.
+3. Run the local project that will be released and check that everything is fine by running the integration-tests. Check test results.
+4. Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt`
+5. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
+6. Update version in `IDEAS-Studio/pom.xml`.
+7. *Deploy* the release and check that everything works fine on remote.
+8. Once you have finished the release, close this milestone and create the next milestone.
+9. *Inform* all developers about the new IDEAS release.
 
 ### Deploying the release
 
