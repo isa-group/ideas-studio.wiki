@@ -5,10 +5,7 @@ If this is your first time working with IDEAS-Studio, clone the IDEAS-Studio rep
 ## Requirements
 
 Requirements for IDEAS integration-tests:
-  * **Install** [Firefox v32.0](https://ftp.mozilla.org/pub/mozilla.org/firefox/releases/32.0/) to run integration-tests, otherwise the automated tests won't run properly with `selenium` actual version.
-  * **Deactivate** `Firefox` automatic updates: `Preferences > Advanced` and in `Firefox updates` section disable the automatic update.
   * **Execute** `maven clean install` on _ideas-plaintext-language_ before running these tests to have available the required module for testing.
-If you still do not have the iAgree and HTML IDEAS modules installed, follow these guides: [Get started](http://clinker.isagroup.es/redmine/projects/568d737c/wiki/Gu%C3%ADa_Get_Started) and [How to create a new module](http://clinker.isagroup.es/redmine/projects/568d737c/wiki/Gu%C3%ADa_para_crear_un_nuevo_m%C3%B3dulo)
 
 ## Developers
 
@@ -42,8 +39,8 @@ Make sure that the corresponding milestone exists in GitHub.
   * otherwise, re-open the corresponding issue and *notify* the developer.
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
 Make sure everything is working properly and that these changes corresponds to the new release.
-3. Run the local project that will be released and check that everything is fine by running the integration-tests. Check test results.
-4. Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt`
+3. Deploy both ideas war and module war and start the server. Run the TestSuiteFull JUnit class and check that everything is fine. Copy the console output.
+4. Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt` with the content of the previous step.
 5. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
 6. Update version in `IDEAS-Studio/pom.xml`.
 7. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-pre-production) and check that everything works fine on remote. If everything is OK, [deploy the release](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release)
