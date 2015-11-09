@@ -107,12 +107,6 @@ Follow this guide to setup IDEAS environment in your system.
 
     5.  Once the server was successfully deployed, access `https://localhost:8181/IDEAS` to view the application workbench.
 
-## Video tutorial
-You can also take a look on these videos for more detailed explanation about IDEAS installation:
-
-* [Part 1/2](https://youtu.be/fX0qiAnmxN4)
-* [Part 2/2](https://youtu.be/pFRMX8uwWEM)
-
 # Configuration
 
 ## Database
