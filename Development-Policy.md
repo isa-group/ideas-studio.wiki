@@ -55,7 +55,6 @@ Make sure everything is working properly and that these changes corresponds to t
 Follow the steps below to create IDEAS pre-production WAR:
 
 Create IDEAS-Preproduction war (ideasPre.war):
-<pre>mvn clean install -Dapplication.mysqlDB=ideasPre -Dapplication.mysqlUser=root -Dapplication.mysqlPass=C@isa.DRUPAL19$ -Dmail.link.app=ideas-pre -Dmail.link.baseURI=https://labs.isa.us.es -Dmail.link.port=8181 -Drepo_base_uri=/var/local/apache-tomcat-7.0.57/ideas-repo-pre/</pre>
 
 [Deploy this war](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release) as described below.
 
