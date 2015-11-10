@@ -4,6 +4,8 @@ If this is your first time working with IDEAS-Studio, clone the IDEAS-Studio rep
 
 Add .classpath, .project and all files under .settings folder to the gitignore.
 
+[![Throughput Graph](https://graphs.waffle.io/isa-group/ideas-studio/throughput.svg)](https://waffle.io/isa-group/ideas-studio/metrics)
+
 ## Requirements
 
 Requirements for IDEAS integration-tests:
