@@ -19,8 +19,9 @@ Requirements for IDEAS integration-tests:
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) in GitHub and describe the feature that will be available. [Link](https://guides.github.com/features/issues/#filtering) this issue to the current milestone. Copy the #id of the issue (i.e. #224).
 2. If you decide to work on this feature/bug, [assign it](https://guides.github.com/features/issues/#filtering) to you.
 3. While you are developing, be aware of _develop_ remote branch updates by merging them into your branch. If there is any conflict, resolve it.
-4. Run IDEAS tests.
-5. This execution will generate some test result files. *Check* if the tests have been successful by *opening* `target/failsafe-reports/*.xml` JUnit file with Eclipse. If there is any test error, fix it before going to the next step. *Rename* the file generated in `ideas-app/src/test/QA` by changing "`000`" to your `featureID` obtained in the step 1. Also, *copy* `target/failsafe-reports/*.xml` _JUnit_ file to `ideas-app/src/test/QA` with the same name of testresult file.
+4. Run IDEAS TestSuiteFull JUnit class to run all tests.
+5. Once the tests running is over and there is **no error**, copy all test log results into a .txt file in `src/test/QA` folder following the pattern `<id>-testresult.txt`.
+For example, if you're working in the issue #224, name the QA file 244-testresult.txt.
 This file will be used by the release manager to check if all tests execution were right.
 6. *Merge* the feature branch into _develop_ *without deleting the branch* and change issue status to `resolved`.
 
