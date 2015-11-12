@@ -59,11 +59,11 @@ Make sure everything is working properly and that these changes corresponds to t
 Use releaseDeployer.sh in preproduction mode:
   * Place this script on the root directory of ideas-studio application.
   * Run the following command:
-<pre>releaseDeployer.sh preproduction [target war name] [server url]</pre>
+<pre>releaseDeployer.sh pre [target war name] [server url]</pre>
 
 ### Deploying IDEAS production
 
 Use releaseDeployer.sh in production mode:
   * Place this script on the root directory of ideas-studio application.
   * Run the following command:
-<pre>releaseDeployer.sh production [target war name] [server url]</pre>
+<pre>releaseDeployer.sh prod [target war name] [server url]</pre>
