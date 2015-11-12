@@ -6,9 +6,10 @@ Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore
 
 ## Requirements
 
-Requirements for IDEAS integration-tests:
-  * **Execute** `maven clean install` on _ideas-plaintext-language_ before running these tests to have available the required module for testing.
+Requirements:
   * **Download** `settings.xml` and place it on M2_HOME.
+Requirements for integration-tests:
+  * **Execute** `maven clean install` on _ideas-plaintext-language_ before running these tests to have available the required module for testing.
 
 ## Developers
 
