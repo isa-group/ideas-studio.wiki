@@ -2,7 +2,7 @@ IDEAS-Studio uses git-flow philosophy. Please, read this [guide](http://danielku
 
 If this is your first time working with IDEAS-Studio, clone the IDEAS-Studio repository from ```https://github.com/isa-group/ideas-studio.git```
 
-Add _.classpath_, _.project_ and all files under _.settings_ folder to the gitignore.
+Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore.
 
 ## Requirements
 
