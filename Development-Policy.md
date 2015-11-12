@@ -8,6 +8,7 @@ Add .classpath, .project and all files under .settings folder to the gitignore.
 
 Requirements for IDEAS integration-tests:
   * **Execute** `maven clean install` on _ideas-plaintext-language_ before running these tests to have available the required module for testing.
+  * **Download** `settings.xml` and place it on M2_HOME.
 
 ## Developers
 
@@ -35,53 +36,34 @@ All bugs must be solved in the same way as a [feature](https://github.com/isa-gr
 ![release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/img/rm-policy.png)
 [Release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/rm-policy.txt)
 
-Make sure that the corresponding milestone exists in GitHub.
+You will need the **releaseDeployer.sh**. If you have not this file, please contact with IDEAS admin.
 
 1. View every developer `src/test/QA/<featureID>-testresult.txt` files and *verify* none contain any failed test or any exception thrown.
-  * If everything is ok, *start a new release* and go to step 2.
-  * otherwise, re-open the corresponding issue and *notify* the developer.
+  * If everything is ok, *start a new release (git flow release start <releaseName>)* and go to step 2.
+  * Otherwise, re-open the corresponding issue and *notify* the developer.
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
 Make sure everything is working properly and that these changes corresponds to the new release.
-3. Deploy both ideas war and module war and start the server. Run the TestSuiteFull JUnit class and check that everything is fine. Copy the console output.
-4. Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt` with the content of the previous step.
-5. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
-6. Update version in `IDEAS-Studio/pom.xml`.
-7. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-pre-production) and check that everything works fine on remote. If everything is OK, [deploy the release](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release)
-8. Once you have finished the release, close this milestone and create the next milestone.
-9. *Inform* all developers about the new IDEAS release.
+3. Deploy both IDEAS and module wars and start the local server:
+  * Run the TestSuiteFull JUnit class and check that everything is fine on local server.
+4. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
+5. Update version in `IDEAS-Studio/pom.xml`.
+6. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-pre-production) and check that everything works fine on remote.
+  * Run the TestSuiteFull JUnit class and check that everything is fine on remote server. 
+  * Copy the console output.
+7. If everything is OK, add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt` with the content of the previous step and [deploy IDEAS production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-production)
+9. Once you have finished the release, close this milestone and create the next milestone.
+10. *Inform* all developers about the new IDEAS release.
 
 ### Deploying IDEAS pre-production
 
-Follow the steps below to create IDEAS pre-production WAR:
+Use releaseDeployer.sh in preproduction mode:
+  * Place this script on the root directory of ideas-studio application.
+  * Run the following command:
+<pre>releaseDeployer.sh preproduction [target war name] [server url]</pre>
 
-Create IDEAS-Preproduction war (ideasPre.war):
+### Deploying IDEAS production
 
-[Deploy this war](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-the-release) as described below.
-
-### Deploying the release
-
-Follow the steps below to deploy the release:
-
-1. Connect to remote by SSH using your user and password. For Windows, you can use [PuTTY](http://www.putty.org/), and for UNIX systems you can use the Console.
-<pre>
-$ ssh &lt;user&gt;@labs.isa.us.es
-</pre>
-2. Execute the command `logIdeas`
-<pre>
-$ logIdeas
-</pre>
-Now you can see all server log notifications. You will use that to be sure that there is no error on server execution.
-3. Localise the `.war` files that you want to deploy.
-4. Connect to remote by FTP and upload/overwrite these `.war` files in the path: `/var/local/apache-tomcat-x.x.x/webapps/`. Tomcat will hot deploy `.war` files.
-5. Check out if the server deployed all `.war` files. If not, you can force the server to deploy them all by restarting server. To do that:
-  1. Open another SSH connection, like you did on the first step.
-  2. Using this new SSH connection, execute: 
-<pre>
-$ cd /var/local/apache-tomcat-x.x.x/
-$ sudo ./shutdown.sh
-</pre>
-Then:
-<pre>
-$ sudo ./startup.sh
-</pre>
-The server will run everything from scratch. It might take a few minutes to start up again. Meanwhile, you can check that everything works correctly by viewing the `logIdeas`.
+Use releaseDeployer.sh in production mode:
+  * Place this script on the root directory of ideas-studio application.
+  * Run the following command:
+<pre>releaseDeployer.sh production [target war name] [server url]</pre>
