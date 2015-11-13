@@ -19,11 +19,11 @@ Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) in GitHub and describe the feature that will be available. [Link](https://guides.github.com/features/issues/#filtering) this issue to the current milestone. Copy the #id of the issue (i.e. #224).
 2. If you decide to work on this feature/bug, [assign it](https://guides.github.com/features/issues/#filtering) to you.
 3. While you are developing, be aware of _develop_ remote branch updates by merging them into your branch. If there is any conflict, resolve it.
-4. Run IDEAS TestSuiteFull JUnit class to run all tests.
+4. Under `src/test/java/` execute `TestSuiteFull.java` JUnit class to run all tests.
 5. Once the tests running is over and there is **no error**, copy all test log results into a .txt file in `src/test/QA` folder following the pattern `<id>-testresult.txt`.
 For example, if you're working in the issue #224, name the QA file 244-testresult.txt.
 This file will be used by the release manager to check if all tests execution were right.
-6. *Merge* the feature branch into _develop_ *without deleting the branch* and change issue status to `resolved`.
+6. *Merge* the feature branch into _develop_ *without deleting the branch* and close the issue.
 
 ### Resolving bugs
 
@@ -44,11 +44,11 @@ Before starting, you must check that all issues belonging to this milestone are 
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
 Make sure everything is working properly and that these changes corresponds to the new release.
 3. Deploy both IDEAS and module wars and start the local server:
-  * Run the TestSuiteFull JUnit class and check that everything is fine on local server.
+  * Under `src/test/java/` execute `TestSuiteFull.java` JUnit class and check that everything is fine on local server.
 4. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
 5. Update version in `IDEAS-Studio/pom.xml`.
 6. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-pre-production) and check that everything works fine on remote.
-  * Run the TestSuiteFull JUnit class and check that everything is fine on remote server. 
+  * Under `src/test/java/` execute `TestSuiteFull.java` JUnit class and check that everything is fine on remote server. 
   * Copy the console output.
 7. If everything is OK, add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt` with the content of the previous step and [deploy IDEAS production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-production)
 9. Once you have finished the release, close this milestone and create the next milestone.
