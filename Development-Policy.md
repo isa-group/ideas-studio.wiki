@@ -42,7 +42,6 @@ Before starting, you must check that all issues belonging to this milestone are 
   * If everything is ok, *start a new release (git flow release start [releaseName]; release name must follow the pattern: vX.X.X)* and go to step 2.
   * Otherwise, re-open the corresponding issue and *notify* the developer.
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
-Make sure everything is working properly and that these changes corresponds to the new release.
 3. Deploy both IDEAS and module wars and start the local server:
   * Under `src/test/java/` execute `TestSuiteFull.java` JUnit class and check that everything is fine on local server.
 4. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
