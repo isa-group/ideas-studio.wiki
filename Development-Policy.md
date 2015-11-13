@@ -50,7 +50,7 @@ Before starting, you must check that all issues belonging to this milestone are 
   * Under `src/test/java/` execute `TestSuiteFull.java` JUnit class and check that everything is fine on remote server. 
   * Copy the console output.
 7. If everything is OK, add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt` with the content of the previous step and [deploy IDEAS production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-production)
-9. Once you have finished the release, close this milestone and create the next milestone.
+9. Finish the release (_git flow release finish_), close this milestone and create the next milestone.
 10. *Inform* all developers about the new IDEAS release.
 
 ### Deploying IDEAS pre-production
