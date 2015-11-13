@@ -36,6 +36,7 @@ All bugs must be solved in the same way as a [feature](https://github.com/isa-gr
 [Release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/rm-policy.txt)
 
 You will need the **releaseDeployer.sh**. If you have not this file, please contact with IDEAS admin.
+Before starting, you must check that all issues belonging to this milestone are closed.
 
 1. View every developer `src/test/QA/<featureID>-testresult.txt` files and *verify* none contain any failed test or any exception thrown.
   * If everything is ok, *start a new release (git flow release start <releaseName>)* and go to step 2.
