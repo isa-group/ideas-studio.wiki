@@ -39,7 +39,7 @@ You will need the **releaseDeployer.sh**. If you have not this file, please cont
 Before starting, you must check that all issues belonging to this milestone are closed.
 
 1. View every developer `src/test/QA/<featureID>-testresult.txt` files and *verify* none contain any failed test or any exception thrown.
-  * If everything is ok, *start a new release (git flow release start <releaseName>)* and go to step 2.
+  * If everything is ok, *start a new release (git flow release start [releaseName]; release name must follow the pattern: vX.X.X)* and go to step 2.
   * Otherwise, re-open the corresponding issue and *notify* the developer.
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
 Make sure everything is working properly and that these changes corresponds to the new release.
