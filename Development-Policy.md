@@ -61,10 +61,7 @@ Use releaseDeployer.sh in preproduction mode:
 <pre>releaseDeployer.sh pre [target_war_name] [server_url]</pre>
 
 1. Type "y" or "n" depending whether you've built the jars of ideas-repo and ideas-base-module.
-2. Specify the repository name that will be used for this preproduction version. In case your repository name contains whitespaces, replace them by dashes.
-   <pre>By default: ideas-repo-pre</pre>
-  * If the repository does not exist, a new empty repository strcuture will be created on the server.
-  * If the repository already exists, you will have available your own workspaces.
+2. 2. By default, it will be used ideas-repo-pre repository.
 3. Specify the database table name.
    <pre>By default: ideasPre</pre>
   * There are two default databases:: ideas and ideasPre
@@ -83,10 +80,7 @@ Use releaseDeployer.sh in production mode:
 <pre>releaseDeployer.sh prod [target_war_name] [server_url]</pre>
 
 1. Type "y" or "n" depending whether you've built the jars of ideas-repo and ideas-base-module.
-2. Specify the repository name that will be used for this production version. In case your repository name contains whitespaces, replace them by dashes.
-   <pre>By default: ideas-repo</pre>
-  * If the repository does not exist, a new empty repository strcuture will be created on the server.
-  * If the repository already exists, you will have available your own workspaces.
+2. By default, it will be used _ideas-repo_ repository.
 3. Specify the database table name.
    <pre>By default: ideas</pre>
   * There are two default databases:: ideas and ideasPre
