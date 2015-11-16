@@ -25,11 +25,11 @@ rnote over "LocalDevelop" #aqua: (1) Check QA test results
 LocalDevelop -> "release/v0.1.25": git flow release start\nrelease/v0.1.25
 
 rnote over "release/v0.1.25" #aqua: (2) Update studio-configuration.json
-rnote over "release/v0.1.25" #aqua: (3) Run tests
-rnote over "release/v0.1.25" #aqua: (4) Add release QA test result
-rnote over "release/v0.1.25" #aqua: (5) Update changelog
-rnote over "release/v0.1.25" #aqua: (6) Update pom
-rnote over "release/v0.1.25" #aqua: (7) Deploy to remote and check
+rnote over "release/v0.1.25" #aqua: (3) Deploy IDEAS and plaintext module \nand run tests
+rnote over "release/v0.1.25" #aqua: (4) Update changelog
+rnote over "release/v0.1.25" #aqua: (5) Update pom
+rnote over "release/v0.1.25" #aqua: (6) Deploy IDEAS pre-production
+rnote over "release/v0.1.25" #aqua: (7) Add release QA test result
 
 "release/v0.1.25" -> LocalDevelop: git flow release finish \nrelease/v0.1.25
 "release/v0.1.25" -> LocalMaster: git flow release finish \nrelease/v0.1.25
