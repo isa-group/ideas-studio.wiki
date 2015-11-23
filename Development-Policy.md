@@ -19,7 +19,7 @@ Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) in GitHub and describe the feature that will be available. [Link](https://guides.github.com/features/issues/#filtering) this issue to the current milestone. Copy the #id of the issue (i.e. #224).
 2. If you decide to work on this feature/bug, [assign it](https://guides.github.com/features/issues/#filtering) to you.
 3. While you are developing, be aware of _develop_ remote branch updates by merging them into your branch. If there is any conflict, resolve it.
-4. Under `src/test/java/` execute `TestSuiteFull.java` JUnit class to run all tests.
+4. Deploy IDEAS war and start the server. Then, under `src/test/java/` execute `TestSuiteFull.java` JUnit class to run all tests.
 5. Once the tests running is over and there is **no error**, copy all test log results into a .txt file in `src/test/QA` folder following the pattern `<id>-testresult.txt`.
 For example, if you're working in the issue #224, name the QA file 244-testresult.txt.
 This file will be used by the release manager to check if all tests execution were right.
