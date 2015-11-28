@@ -55,14 +55,14 @@ Follow this guide to setup IDEAS environment in your system.
 
 5. **Database configuration**:
 
-    1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "ideasAdmin" and "1d3454dm1n". ideas-studio is configured by default with these example values.
+    1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
 
     2.  If you need, change the database settings by changing the database parameters specified by `ideas-studio > pom.xml` using properties:
 
    ```xml
    <application.mysqlDB>ideas</application.mysqlDB>
-   <application.mysqlUser>ideasAdmin</application.mysqlUser>
-   <application.mysqlPass>1d3454dm1n</application.mysqlPass>
+   <application.mysqlUser>user</application.mysqlUser>
+   <application.mysqlPass>password</application.mysqlPass>
    ```
 
     If you doesn't want to specify these values like a `pom.xml` properties, you can also customize these values in: `ideas-studio > src > main > webapp > WEB-INF > config > data.xml`
