@@ -14,7 +14,9 @@ Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore
 ### New features
 
 ![developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/img/dev-policy.png)
+
 [Developers policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/dev-policy.txt)
+
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) in GitHub and describe the feature that will be available. [Link](https://guides.github.com/features/issues/#filtering) this issue to the current milestone. Copy the #id of the issue (i.e. #224).
 2. If you decide to work on this feature/bug, [assign it](https://guides.github.com/features/issues/#filtering) to you.
@@ -33,7 +35,9 @@ All bugs must be solved in the same way as a [feature](https://github.com/isa-gr
 ## Release Manager
 
 ![release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/img/rm-policy.png)
+
 [Release manager policy diagram](https://github.com/isa-group/ideas-studio/wiki/resources/doc/rm-policy.txt)
+
 
 You will need the **releaseDeployer.sh**. If you have not this file, please contact with IDEAS admin.
 Before starting, you must check that all issues belonging to this milestone are closed.
