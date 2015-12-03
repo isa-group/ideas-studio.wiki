@@ -52,10 +52,11 @@ Before starting, you must check that all issues belonging to this milestone are 
 5. Update version in `IDEAS-Studio/pom.xml`.
 6. [Deploy IDEAS pre-production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-pre-production) and check that everything works fine on remote.
   * Change test environment to `REMOTE` in `selenium-general.properties`.
+  * Maven clean and build `ideas-studio` project.
   * Under `src/test/java/` execute `TestSuiteFull.java` JUnit class and check that everything is fine on remote server. 
   * Copy the console output.
 7. If everything is OK
-  * Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt` with the content of the previous step
+  * Add a _QA test result_ obeying the pattern: `src/test/QA/v<releaseVersion>-testresult.txt` with the content of the previous step.
   * Discard your changes in `selenium-general.properties`.
   * [Deploy IDEAS production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-production).
 8. Finish the release (_git flow release finish_), close this milestone and create the next milestone.
