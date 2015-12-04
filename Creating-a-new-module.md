@@ -34,7 +34,7 @@ Create project
 - Mark the "Create a single project (skip archetype selection)".
 - Set "Packaging" to POM. Use the following example parameters:
 
-!MavenConf.png!
+![](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/img/MavenConf.png)
 
 -   Click "Finish"
 -   Modify "pom.xml" in order to:
@@ -298,7 +298,7 @@ Actualización proyecto
 -   Una vez realizados los cambios en la estructura y configuración, hay que ejecutar Update Project: botón secundario sobre el proyecto &gt; Maven &gt; **Update Project**
 -   Importar subproyecto en el workspace (si no existiera ya): File &gt; Import &gt; Existing Maven Projects
 
-!importMavenProject.png!
+![](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/img/importMavenProject.png)
 
 
 Crear controlador para soportar lenguaje
@@ -360,6 +360,6 @@ Los módulos están pensados para desplegarse en conjunto con IDEAS-Studio, aunq
 -   En una ventana de navegador, introducir: https://localhost:8181/sample-language/language
 -   Debe devolver una respuesta en JSON con la estructura del lenguaje:
 
-!languageResponse.png!
+![](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/img/languageResponse.png)
 
 En este punto ya está implementado un módulo sencillo. A partir de aquí es necesario implementar los puntos concretos de la [[API REST]] según sea necesario.
