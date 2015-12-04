@@ -1,7 +1,3 @@
-
-Guía para crear un nuevo módulo
-===============================
-
 **En esta guía se presupone que se ha completado la [[Guía Get Started]], o que se es familiar con lo que en ella se describe.**
 
 Para crear un nuevo módulo de lenguaje tan solo es necesario crear un servicio que implemente la [[API REST]] del lenguaje. No se impone ninguna tecnología concreta, aunque se recomienda usa Spring MVC, ya que permitiría utilizar el core de IDEAS, extendiendo a [[BaseLanguageController]] y utilizando los modelos Java de objetos (y su transformaciones correspondientes a JSON). Ver [[AppResponse]], [[AppAnnotations]] y [[Ejemplo de “language_manifest.json”]].
