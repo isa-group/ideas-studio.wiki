@@ -12,9 +12,9 @@ Simple creation process
   1. Directory [modes] that includes all syntax highlighters (javascript) required by Ace editor.
   2. File [language_manifest.json] that specifies the characteristics, operations and formats supported by the language module.
 3. On *ideas-plaintext-language/src/main/java/es.us.isa.ideas.controller.plaintxt* you will find the controller that should be implemented with the minimal functionality. It contains 3 methods:
-    4. **executeOperation():** implements analysis operations.
-    5. **checkLanguage():** implements parsing to ensure that the language is well formed in terms of syntax.
-    6. **convertFormat():** implements the conversion between formats of the same language, eg html-xml.
+  1. **executeOperation():** implements analysis operations.
+  2. **checkLanguage():** implements parsing to ensure that the language is well formed in terms of syntax.
+  3. **convertFormat():** implements the conversion between formats of the same language, eg html-xml.
 
 All methods must be return an *AppResponse* object.
 
