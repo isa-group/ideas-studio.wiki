@@ -18,4 +18,4 @@
 * [Video tutorial (previous versions)](https://github.com/isa-group/ideas-studio/wiki/Video-tutorial)
 
 ***
-> Wiki version: **IDEAS v0.7.1**
+> Wiki version: **IDEAS v0.8**
