@@ -1,47 +1,45 @@
-**En esta guía se presupone que se ha completado la [[Guía Get Started]], o que se es familiar con lo que en ella se describe.**
+This guide assumes that you have completed the Get Started Guide, or who is familiar with what it described.
 
-Para crear un nuevo módulo de lenguaje tan solo es necesario crear un servicio que implemente la [[API REST]] del lenguaje. No se impone ninguna tecnología concreta, aunque se recomienda usa Spring MVC, ya que permitiría utilizar el core de IDEAS, extendiendo a [[BaseLanguageController]] y utilizando los modelos Java de objetos (y su transformaciones correspondientes a JSON). Ver [[AppResponse]], [[AppAnnotations]] y [[Ejemplo de “language_manifest.json”]].
+To create a new language module is necessary to create a service that implements the language API REST. Any particular technology is imposed, but Spring MVC is recommended, as it would use the core of IDEAS, extending [[BaseLanguageController]] and using the Java object models (and their corresponding JSON transformations). See [[AppResponse]], [[AppAnnotations]] and [[language_manifest sample json]].
 
-El proceso más práctico consiste en basarse en uno de los módulos existentes, por ejemplo el módulo básico de lenguaje, pero existen más módulos (ver [[Estructura y repositorios de los proyectos]]). Sin embargo, esta guía también se cubrirá la creación de un proyecto desde cero, obteniendo al final un proyecto funcional para usar de base. Al final de esta página se encuentra el proyecto en format zip.
+The most practical process is to use one of the existing modules, such as the basic language module, but there are more modules that can meet better your requirements. However, this guide also covers the creation of a project from scratch, obtaining at the end a basic functional project. At the end of this page you can find the project in zip format.
 
-Proceso sencillo de creación
+Simple creation process
 ============================
 
-1.  Usar modulo “ideas-basic-language” como ejemplo, en el vienen ejemplos de lenguajes predeterminados que soportan los archivos *.txt*, *.html*, etc.
-2.  Si tomamos como referencia el modulo “ideas-plaintext-language”, en *src/main/webapp/WEN-INF/classes* encontraremos:
-    1.  Directorio [modes] donde se especifican los diferentes lenguajes a los que da soporte el módulo en clases JavaScript.
-    2.  Archivo [language_manifest.json][modes] donde se especifican las características, operaciones y formatos que aporta el módulo del lenguaje.
-    3.  (Hay que adaptar estos archivos según la funcionalidad que queramos implementar.) En *ideas-plaintext-language/src/main/java/es.us.isa.ideas.controller.plaintxt* se encuentra el controlador a implementar con la funcionalidad mínima, en él se especifican 3 métodos:
-    4.  **executeOperation():** implementa la/las operaciones que se deben de realizar al cargar el lenguage.
-    5.  **checkLanguage():** implementa un parseo para asegurarse que el lenguaje está bien empleado.
-    6.  **convertFormat():** implementa la conversión entre formatos de un mismo lenguaje, ej: html-xml.
+1. Use module "ideas-basic-language" as an example, it supports files of differents formats: *.txt*, *.html*, etc.
+2. If we consider the module "ideas-plaintext-language", in *src/main/webapp/WEB-INF/classes* we will find:
+    1. Directory [modes] that includes all syntax highlighters (javascript) required by Ace editor.
+    2. File [language_manifest.json] that specifies the characteristics, operations and formats supported by the language module.
+3. On *ideas-plaintext-language/src/main/java/es.us.isa.ideas.controller.plaintxt* you will find the controller that should be implemented with the minimal functionality. It contains 3 methods:
+    4. **executeOperation():** implements analysis operations.
+    5. **checkLanguage():** implements parsing to ensure that the language is well formed in terms of syntax.
+    6. **convertFormat():** implements the conversion between formats of the same language, eg html-xml.
 
-Todas las respuestas de los métodos mencionados deben devolver un objeto AppResponse.
+All methods must be return an *AppResponse* object.
 
-Proceso Detallado (para Eclipse)
+Detailed creation process (Eclipse)
 ================================
 
-En esta guía se creará un módulo con un lenguaje, siguiendo la
-estructura de proyectos propuesta:
+In this guide we will create a language module from scratch. Our project structure will be as follows:
+-   ideas-sample-module (POM)
+    -   languages/sample-language (WAR)
 
--   IDEAS-Sample-module (tipo pom)
-    -   languages/sample-language (tipo war)
+It is a language dummy, since the only aim of the guide is to understand the process of creating a project.
 
-Se trata de un lenguaje dummy, ya que el objetivo de la guía es comprender el proceso de creación de un proyecto para un módulo.
-
-Crear proyecto
+Create project
 --------------
 
--   Crear un nuevo proyecto Maven: File &gt; New &gt; Other &gt; Maven Project
--   Marcar la casilla "Create a simple project (skip archetype selection)
--   La configuración debe ser de tipo pom. Usar los siguientes parámetros de ejemplo:
+- Create a new Maven project: File&gt;New&gt;Other&gt;Maven Project.
+- Mark the "Create a single project (skip archetype selection)".
+- Set "Packaging" to POM. Use the following example parameters:
 
 !MavenConf.png!
 
--   Click en Finish
--   Modificar pom.xml para que:
-    -   Especifique la estructura de módulos deseada
-    -   Especifique la codificación.
+-   Click "Finish"
+-   Modify "pom.xml" in order to:
+    - Specify the desired modules structure.
+    - Specify the encoding.
 
 
 <pre>
@@ -65,7 +63,7 @@ Crear proyecto
 &lt;/project&gt;
 </pre>
 
-Estructura
+Structure
 ----------
 
 En este punto hay que añadir el subproyecto, configurarlo y añadir los documentos necesarios para el correcto funcionamiento del módulo. La estructura necesaria aparece a continuación, con los archivos destacados marcados en negritas y numerados, para poder entrar en detalle más tarde:
