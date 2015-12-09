@@ -27,18 +27,19 @@ For example, if you're working in the issue #224, name the QA file 244-testresul
 This file will be used by the release manager to check if all tests execution were right.
 6. *Merge* the feature branch into _develop_ *without deleting the branch* and close the issue.
 
-### New modules
+### Create and deploy new modules
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) with the following information:
-  * label: "newModule"
+  * label: "new module"
   * description: ID module. 
   * OPTIONAL. Include collaborators.
-2. Create module tests.
-3. In ideas-studio, update studio-configuration by adding the new module information:
+2. Wait for release manager to create the new repository. When it has been created, release manager will give you the new repository information via issue response.
+3. Create module tests.
+4. In ideas-studio, update studio-configuration by adding the new module information:
   * ID module
   * URL module
-4. Open a Pull Request to commit the new studio-configuration.
-5. Send module WAR to release manager.
+5. Open a Pull Request to commit the new studio-configuration.
+6. Send module WAR to release manager.
 
 ### Resolving bugs
 
