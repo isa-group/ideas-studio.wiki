@@ -27,22 +27,22 @@ For example, if you're working in the issue #224, name the QA file 244-testresul
 This file will be used by the release manager to check if all tests execution were right.
 6. *Merge* the feature branch into _develop_ *without deleting the branch* and close the issue.
 
+### New modules
+
+1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) with the following information:
+  * label: "newModule"
+  * descripción: ID módulo. 
+  * OPTIONAL. Include collaborators.
+2. Create module tests.
+3. In ideas-studio, update studio-configuration with the following information:
+  * ID módulo
+  * URL módulo
+4. Open a Pull Request to commit the new studio-configuration.
+5. Send module WAR to release manager.
+
 ### Resolving bugs
 
 All bugs must be solved in the same way as a [feature](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#new-features)
-
-### new modules
-
-1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) with the following information:
-* label: "newModule"
-* descripción: ID módulo. 
-* OPCIONAL. Incluir los nombres de los colaboradores.
-2. Create module tests.
-3. In ideas-studio, update studio-configuration with the following information:
-* ID módulo
-* URL módulo
-4. Open a Pull Request to commit the new studio-configuration.
-5. Send module WAR to release manager.
 
 ## Release Manager
 
