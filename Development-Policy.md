@@ -31,12 +31,12 @@ This file will be used by the release manager to check if all tests execution we
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) with the following information:
   * label: "newModule"
-  * descripción: ID módulo. 
+  * description: ID module. 
   * OPTIONAL. Include collaborators.
 2. Create module tests.
-3. In ideas-studio, update studio-configuration with the following information:
-  * ID módulo
-  * URL módulo
+3. In ideas-studio, update studio-configuration by adding the new module information:
+  * ID module
+  * URL module
 4. Open a Pull Request to commit the new studio-configuration.
 5. Send module WAR to release manager.
 
