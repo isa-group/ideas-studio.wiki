@@ -35,7 +35,7 @@ This file will be used by the release manager to check if all tests execution we
   * OPTIONAL. Include collaborators.
 2. Wait for release manager to create the new repository. When it has been created, release manager will give you the new repository information via issue response.
 3. Create module tests:  
-  To create a json-based module test, create a file called _tests.json_ under _src/main/resources_ folder.  
+  To create a json-based module test, create a file called _tests.json_ under _src/main/resources_ folder. You can see an example of _tests.json_ [here](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).  
   You have to specify 6 parameters:
   * **id**: specify an id for this test case.
   * **description**: description of the module operation to test.  
@@ -54,7 +54,6 @@ This file will be used by the release manager to check if all tests execution we
     * **fileUri**: URI of the resource file used by this operation.
     * **annotations**: annotations information to show in the editor.
     * **customStruct**: additional custom structure data.  
-  You can see an example of _tests.json_ here.
 4. In ideas-studio, update studio-configuration by adding the new module information:
   * ID module
   * URL module
