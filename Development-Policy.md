@@ -39,7 +39,7 @@ This file will be used by the release manager to check if all tests execution we
   * Create a package _tests_ under _src/main/resources/_ folder.
     * Create a new file called _tests.json_. [Example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).
   * Create a package _tests.resources_ 
-    * Put here your resource files. 
+    * Put here your resource files.  
   You can see an [example of test structure](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-test-structure).  
   According to the _tests.json_ file, you have to specify 6 parameters:
   * **id**: specify an id for this test case.
