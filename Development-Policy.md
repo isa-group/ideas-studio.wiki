@@ -35,13 +35,13 @@ This file will be used by the release manager to check if all tests execution we
   * _OPTIONAL_. Include collaborators.
 2. Wait for release manager to create the new repository. When it has been created, release manager will give you the new repository information via issue response.
 3. When you have finished working on the module, create module tests:  
-  To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. It will use the default configuration:
+  To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. This controller will use the default configuration, so it is required you create the following structure:
   * Create a package _tests_ under _src/main/resources/_ folder.
-    * Create a new file called _tests.json_.
+    * Create a new file called _tests.json_. [Example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).
   * Create a package _tests.resources_ 
     * Put here your resource files. 
-  You can see an [example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).  
-  You have to specify 6 parameters:
+  You can see an [example of test structure](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).  
+  According to the _tests.json_ file, you have to specify 6 parameters:
   * **id**: specify an id for this test case.
   * **description**: description of the module operation to test.  
   * **opUri**: module operation URI (it usually follows this pattern: _/language/operation/[operation id]/execute_)
@@ -204,3 +204,7 @@ Use releaseDeployer.sh in production mode:
     ...
 ]
 ```
+
+### Example of test structure
+
+![iagree-template-language test structure](https://gyazo.com/4270662552846a0625d4a664bd282b4e)
