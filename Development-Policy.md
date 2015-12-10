@@ -30,7 +30,7 @@ This file will be used by the release manager to check if all tests execution we
 ### Create and deploy new modules
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) with the following information:
-  * **label**: "new module"
+  * **label**: "new module".
   * **description**: module ID. 
   * _OPTIONAL_. Include collaborators.
 2. Wait for release manager to create the new repository. When it has been created, release manager will give you the new repository information via issue response.
