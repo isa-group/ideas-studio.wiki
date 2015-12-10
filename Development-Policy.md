@@ -84,7 +84,9 @@ All bugs must be solved in the same way as a [feature](https://github.com/isa-gr
 You will need the **releaseDeployer.sh**. If you have not this file, please contact with IDEAS admin.
 Before starting, you must check that all issues belonging to this milestone are closed.
 
-1. View `src/test/QA/<featureID>-testresult.txt` files belonging to the issues involved in this milestone and *verify* none contain any failed test or any exception thrown.
+1. View `src/test/QA/<featureID>-testresult.txt` files belonging to the issues involved in this milestone and *verify*:
+  * None contain any failed test or any exception thrown.
+  * Test execution was made using the current version of ideas-studio.
   * If everything is ok, *start a new release (git flow release start [releaseName]; release name must follow the pattern: vX.X.X)* and go to step 2.
   * Otherwise, re-open the corresponding issue and *notify* the developer.
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
