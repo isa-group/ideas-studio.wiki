@@ -62,7 +62,7 @@ This file will be used by the release manager to check if all tests execution we
     * **annotations**: annotations information to show in the editor.
     * **customStruct**: additional custom structure data.
 
-4. In ideas-studio, update studio-configuration by adding the new module information in the _languages_ section:
+4. In _ideas-studio_ project, update _studio-configuration_ file by adding the new module information in the _languages_ section:
   * **Module ID**, i.e. "iagree-template-language".
   * **Module URI**, i.e. "/ideas-iagree-template-language".
 
