@@ -30,12 +30,12 @@ This file will be used by the release manager to check if all tests execution we
 ### Create and deploy new modules
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) with the following information:
-  * label: "new module"
-  * description: ID module. 
-  * OPTIONAL. Include collaborators.
+  * **label**: "new module"
+  * **description**: ID module. 
+  * _OPTIONAL_. Include collaborators.
 2. Wait for release manager to create the new repository. When it has been created, release manager will give you the new repository information via issue response.
 3. Create module tests:  
-  To create a json-based module test, create a file called _tests.json_ under _src/main/resources_ folder. You can see an example of _tests.json_ [here](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).  
+  To create a json-based module test, create a file called _tests.json_ under _src/main/resources_ folder. You can see an [example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).  
   You have to specify 6 parameters:
   * **id**: specify an id for this test case.
   * **description**: description of the module operation to test.  
@@ -45,7 +45,7 @@ This file will be used by the release manager to check if all tests execution we
     * **id**: module operation id.
     * **content**: this field is not required since here we will load the content of the fileUri parameter automatically.
     * **fileUri**: URI of the resource file required by this test. (it has to follow this pattern: _/tests/resource/[file extension]/[file name]_
-  * **results**: it contains the correct response returned by this test. If more than one is specified, response will be compared with each one.
+  * **results**: it contains the correct response returned by this test. If more than one are specified, response will be compared with each one.
     * **status**: response status (OK, OK_PROBLEMS, etc.).
     * **message**: response message.
     * **htmlMessage**: response message with html content.
@@ -54,9 +54,9 @@ This file will be used by the release manager to check if all tests execution we
     * **fileUri**: URI of the resource file used by this operation.
     * **annotations**: annotations information to show in the editor.
     * **customStruct**: additional custom structure data.  
-4. In ideas-studio, update studio-configuration by adding the new module information:
-  * ID module
-  * URL module
+4. In ideas-studio, update studio-configuration by adding the new module information in the _languages_ section:
+  * **Module ID**, i.e. "iagree-template-language".
+  * **Module URI**, i.e. "/ideas-iagree-template-language".
 5. Open a Pull Request to commit the new studio-configuration.
 6. Send module WAR to release manager.
 
