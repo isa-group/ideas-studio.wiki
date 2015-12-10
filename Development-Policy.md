@@ -34,7 +34,27 @@ This file will be used by the release manager to check if all tests execution we
   * description: ID module. 
   * OPTIONAL. Include collaborators.
 2. Wait for release manager to create the new repository. When it has been created, release manager will give you the new repository information via issue response.
-3. Create module tests.
+3. Create module tests:  
+  To create a json-based module test, create a file called _tests.json_ under _src/main/resources_ folder.  
+  You have to specify 6 parameters:
+  * **id**: specify an id for this test case.
+  * **description**: description of the module operation to test.  
+  * **opUri**: module operation URI (it usually follows this pattern: _/language/operation/[operation id]/execute_)
+  * **opMethod**: http method of the operation controller (GET, POST, etc.)
+  * **parameters**: specified parameters for the module operation
+    * **id**: module operation id.
+    * **content**: this field is not required since here we will load the content of the fileUri parameter automatically.
+    * **fileUri**: URI of the resource file required by this test. (it has to follow this pattern: _/tests/resource/[file extension]/[file name]_
+  * **results**: it contains the correct response returned by this test. If more than one is specified, response will be compared with each one.
+    * **status**: response status (OK, OK_PROBLEMS, etc.).
+    * **message**: response message.
+    * **htmlMessage**: response message with html content.
+    * **data**: data returned by executing this operation.
+    * **context**: response context.
+    * **fileUri**: URI of the resource file used by this operation.
+    * **annotations**: annotations information to show in the editor.
+    * **customStruct**: additional custom structure data.  
+  You can see an example of _tests.json_ here.
 4. In ideas-studio, update studio-configuration by adding the new module information:
   * ID module
   * URL module
@@ -112,3 +132,71 @@ Use releaseDeployer.sh in production mode:
 6. Specify the SSH server user.
 7. Specify the SSH server password.
 8. In the end, you must see a message like this: "/path/to/releaseDeployer.sh: has finished"
+
+
+## Attached
+
+### Example of _tests.json_ (from iagree-template-language)
+```json
+[
+    {
+        "id": "valid",
+        "description": "Execute the valid operation for a valid document",
+        "opUri": "/language/operation/checkConsistency/execute",
+        "opMethod": "POST",
+        "parameters":
+                {
+                    "id": "checkConsistency",
+                    "content": "",
+                    "fileUri": "/tests/resource/at/iagree-core"
+                },
+        "results": [
+            {
+                "status": "OK",
+                "message": "<pre><b>The document is consistent.</b></pre>",
+                "htmlMessage": null,
+                "data": null,
+                "context": null,
+                "fileUri": "/tests/resource/at/iagree-core",
+                "annotations": null,
+                "customStruct": null
+            }
+        ]
+    },
+    {
+        "id": "inconsistent",
+        "description": "Execute the valid operation for an inconsistent document",
+        "opUri": "/language/operation/checkConsistency/execute",
+        "opMethod": "POST",
+        "parameters":
+                {
+                    "id": "checkConsistency",
+                    "content": "",
+                    "fileUri": "/tests/resource/at/iagree-inconsistent"
+                },
+        "results": [
+            {
+                "status": "OK_PROBLEMS",
+                "message": "<pre><b>The document is not consistent.</b>\n[C3, C2]</pre>",
+                "htmlMessage": null,
+                "data": null,
+                "context": null,
+                "fileUri": "/tests/resource/at/iagree-inconsistent",
+                "annotations": null,
+                "customStruct": null
+            },
+            {
+                "status": "OK_PROBLEMS",
+                "message": "<pre><b>The document is not consistent.</b>\n[C2, C3]</pre>",
+                "htmlMessage": null,
+                "data": null,
+                "context": null,
+                "fileUri": "/tests/resource/at/iagree-inconsistent",
+                "annotations": null,
+                "customStruct": null
+            }
+        ]
+    },
+    ...
+]
+```
