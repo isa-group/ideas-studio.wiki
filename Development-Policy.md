@@ -212,4 +212,4 @@ Use releaseDeployer.sh in production mode:
 
 ### Example of test structure
 
-![iagree-template-language test structure](https://i.gyazo.com/4270662552846a0625d4a664bd282b4e.png)
+![iagree-template-language test structure](https://i.gyazo.com/3bad35de61dc94aaabd13a8fe52e721a.png)
