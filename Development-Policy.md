@@ -104,7 +104,8 @@ Before starting, you must check that all issues belonging to this milestone are 
   * Discard your changes in `selenium-general.properties`.
   * [Deploy IDEAS production](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#deploying-ideas-production).
 8. Finish the release (_git flow release finish_), close this milestone and create the next milestone.
-9. *Inform* all developers about the new IDEAS release.
+9. Update badges and sidebar on wiki page.
+10. *Inform* all developers about the new IDEAS release.
 
 ### Deploying IDEAS pre-production
 
