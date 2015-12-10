@@ -86,7 +86,7 @@ Before starting, you must check that all issues belonging to this milestone are 
 
 1. View `src/test/QA/<featureID>-testresult.txt` files belonging to the issues involved in this milestone and *verify*:
   * None contain any failed test or any exception thrown.
-  * Test execution was made using the current version of ideas-studio.
+  * Test execution was made using the current version of `ideas-studio`.
   * If everything is ok, *start a new release (git flow release start [releaseName]; release name must follow the pattern: vX.X.X)* and go to step 2.
   * Otherwise, re-open the corresponding issue and *notify* the developer.
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
