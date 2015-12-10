@@ -40,7 +40,7 @@ This file will be used by the release manager to check if all tests execution we
     * Create a new file called _tests.json_. [Example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).
   * Create a package _tests.resources_ 
     * Put here your resource files. 
-  You can see an [example of test structure](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).  
+  You can see an [example of test structure](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-test-structure).  
   According to the _tests.json_ file, you have to specify 6 parameters:
   * **id**: specify an id for this test case.
   * **description**: description of the module operation to test.  
@@ -207,4 +207,4 @@ Use releaseDeployer.sh in production mode:
 
 ### Example of test structure
 
-![iagree-template-language test structure](https://gyazo.com/4270662552846a0625d4a664bd282b4e)
+![iagree-template-language test structure](https://i.gyazo.com/4270662552846a0625d4a664bd282b4e.png)
