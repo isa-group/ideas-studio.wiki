@@ -52,7 +52,7 @@ This file will be used by the release manager to check if all tests execution we
     * **id**: module operation id.
     * **content**: this field is not required since here we will load the content of the _fileUri_ parameter automatically.
     * **fileUri**: URI of the resource file required by this test. (it has to follow this pattern: _/tests/resource/[file extension]/[file name]_
-  * **results**: it contains the correct response returned by this test. If more than one are specified, the response will be compared with each one.
+  * **results**: it contains the valid response returned by the _executeOperation_ method of your language controller. If more than one are specified, new response will be compared with each one.
     * **status**: response status (_OK_, _OK_PROBLEMS_, etc.).
     * **message**: response message.
     * **htmlMessage**: response message with html content.
