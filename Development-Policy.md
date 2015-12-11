@@ -37,7 +37,7 @@ This file will be used by the release manager to check if all tests execution we
 2. When release manager has created the new github repository, he will give you the new repository information via issue response. You will have to commit your changes to this repository.
 
 3. When you have finished working on the module, create module tests:  
-  To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. This controller will use the default configuration, so it is required you create the following structure:
+  To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. This controller will use the default configuration, so it is required that you comply with this structure:
   * Create a package _tests_ under _src/main/resources/_ folder.
     * Create a new file called _tests.json_. [Example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).
   * Create a package _tests.resources_ 
