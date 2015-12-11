@@ -34,7 +34,7 @@ This file will be used by the release manager to check if all tests execution we
   * **description**: module ID. 
   * _OPTIONAL_. Include collaborators.
 
-2. Wait for release manager to create the new repository. When it has been created, release manager will give you the new repository information via issue response.
+2. When release manager has created the new github repository, he will give you the new repository information via issue response. You will have to commit your changes to this repository.
 
 3. When you have finished working on the module, create module tests:  
   To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. This controller will use the default configuration, so it is required you create the following structure:
