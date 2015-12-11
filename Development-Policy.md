@@ -25,7 +25,7 @@ Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore
 5. Once the tests running is over and there is **no error**, copy all test log results into a .txt file in `src/test/QA` folder following the pattern `<id>-testresult.txt`.
 For example, if you're working in the issue #224, name the QA file 244-testresult.txt.
 This file will be used by the release manager to check if all tests execution were right.
-6. *Merge* the feature branch into _develop_ *without deleting the branch* and close the issue.
+6. *Merge* the feature branch into _develop_ **without deleting the branch** and close the issue.
 
 ### Create and deploy new modules
 
