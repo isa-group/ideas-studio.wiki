@@ -27,49 +27,6 @@ For example, if you're working in the issue #224, name the QA file 244-testresul
 This file will be used by the release manager to check if all tests execution were right.
 6. *Merge* the feature branch into _develop_ **without deleting the branch** and close the issue.
 
-### Create and deploy new modules
-
-1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the new module:
-  * **label**: "new module".
-  * **description**: module ID. 
-  * _OPTIONAL_. Include collaborators.
-
-2. When release manager has created the new github repository, he will give you the new repository information via issue response. You will have to commit your changes to this repository.
-
-3. When you have finished working on the module, create module tests:  
-  To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. This controller will use the default configuration, so it is required that you comply with this structure:
-  * Create a package _tests_ under _src/main/resources/_ folder.
-    * Create a new file called _tests.json_. [Example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).
-  * Create a package _tests.resources_ 
-    * Put here your resource files. [Example of test structure](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-test-structure). 
-    
-  According to the _tests.json_ file, you have to specify 6 parameters:
-  * **id**: specify an id for this test case.
-  * **description**: description of the module operation to test.  
-  * **opUri**: module operation URI (it usually follows this pattern: _/language/operation/[operation id]/execute_)
-  * **opMethod**: http method of the operation controller (_GET_, _POST_, etc.)
-  * **parameters**: specified parameters for the module operation
-    * **id**: module operation id.
-    * **content**: this field is not required since here we will load the content of the _fileUri_ parameter automatically.
-    * **fileUri**: URI of the resource file required by this test. (it has to follow this pattern: _/tests/resource/[file extension]/[file name]_
-  * **results**: it contains the valid response returned by the _executeOperation_ method of your language controller. If more than one are specified, new response will be compared with each one.
-    * **status**: response status (_OK_, _OK_PROBLEMS_, etc.).
-    * **message**: response message.
-    * **htmlMessage**: response message with html content.
-    * **data**: data returned by executing this operation.
-    * **context**: response context.
-    * **fileUri**: URI of the resource file used by this operation.
-    * **annotations**: annotations information to show in the editor.
-    * **customStruct**: additional custom structure data.
-
-4. In the _ideas-studio_ project, update the _studio-configuration_ file by adding the new module information in the _languages_ section:
-  * **Module ID**, i.e. "iagree-template-language".
-  * **Module URI**, i.e. "/ideas-iagree-template-language".
-
-5. Open a Pull Request to commit the new studio-configuration.
-
-6. Send module WAR to release manager.
-
 ### Resolving bugs
 
 All bugs must be solved in the same way as a [feature](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#new-features)
