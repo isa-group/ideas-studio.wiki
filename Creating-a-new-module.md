@@ -67,10 +67,10 @@ Structure
 
 En este punto hay que añadir el subproyecto, configurarlo y añadir los documentos necesarios para el correcto funcionamiento del módulo. La estructura necesaria aparece a continuación, con los archivos destacados marcados en negritas y numerados, para poder entrar en detalle más tarde:
 
--   samplemodule
+-   ideas-module-sample
     -   pom.xml
     -   languages
-        -   sample-language
+        -   ideas-language-sample
             -   **pom.xml** (1)
             -   src
                 -   main
