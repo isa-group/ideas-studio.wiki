@@ -364,7 +364,7 @@ Los módulos están pensados para desplegarse en conjunto con IDEAS-Studio, aunq
 
 En este punto ya está implementado un módulo sencillo. A partir de aquí es necesario implementar los puntos concretos de la [[API REST]] según sea necesario.
 
-### Integrating & testing new modules
+### Integration & testing of new modules
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the new module:
   * **label**: "new module".
