@@ -198,7 +198,7 @@ Este es el POM del subproyecto. Aquí habrá que configurar el subproyecto en s�
 
 Este documento describe el lenguaje con el que se va a trabajar. Se puede profundizar estudiando el modelo de la [[API REST]], mirando un [[Ejemplo de “language_manifest.json”]] más completo, leyendo el apartado de diseño de la página principal de la wiki, o estudiando alguno de los módulos existentes.
 
-Para nuestro ejemplo, diseñaremos un lenguaje para ficheros con extensión **.sample**, con un solo formato “**sample_format**”. Supondremos que existe un modo de sintaxis de Ace **mode-sample.js** definido como **ace/mode/sample-mode**. En esta guía no se cubrirá la implementación de un nuevo modo de Ace. Para ello hay que dirigirse a http://ace.c9.io/. También tendrá una operación sobre el lenguaje identificada por **testSampleDocument** que se limitará a mostrar en un *alert* la respuesta del servidor.
+Para nuestro ejemplo, diseñaremos un lenguaje para ficheros con extensión **.sample**, con un solo formato “**sample**”. Supondremos que existe un modo de sintaxis de Ace **mode-sample.js** definido como **ace/mode/sample**. En esta guía no se cubrirá la implementación de un nuevo modo de Ace. Para ello hay que dirigirse a http://ace.c9.io/. También tendrá una operación sobre el lenguaje identificada por **test** que se limitará a mostrar en *consola* la respuesta del servidor.
 
 ```json
 {
