@@ -7,6 +7,7 @@
 * [Creating a new module](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module)
   * [Simple creation process](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#simple-creation-process)
   * [Detailed creation process](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#detailed-creation-process-eclipse)
+  * [Integration & testing](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#integration--testing)
 * [Development Policy](https://github.com/isa-group/ideas-studio/wiki/Development-Policy)
   * [Requirements](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#requirements)
   * [Developers](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#developers)
