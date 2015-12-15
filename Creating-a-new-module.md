@@ -392,6 +392,7 @@ En este punto ya está implementado un módulo sencillo. A partir de aquí es ne
 # Integration & testing
 
 First, you have to setup git to use the [gitignore_global](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#gitignore_global) gitignore file.
+
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the new module:
   * **label**: "new module".
   * **description**: module ID. 
@@ -437,7 +438,7 @@ First, you have to setup git to use the [gitignore_global](https://github.com/is
 
 ### gitignore_global
 
-```txt
+```text
 #Ignore files build by Eclipse/Netbeans
 .classpath
 .project
