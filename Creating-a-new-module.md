@@ -42,26 +42,26 @@ Create project
     - Specify the encoding.
 
 
-<pre>
-&lt;project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	
-	&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
-	&lt;groupId&gt;es.us.isa.ideas.sample&lt;/groupId&gt;
-	&lt;artifactId&gt;samplemodule&lt;/artifactId&gt;
-	&lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-	&lt;packaging&gt;pom&lt;/packaging&gt;
-	&lt;name&gt;ideas-sample-module&lt;/name&gt;
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>es.us.isa.ideas.sample</groupId>
+	<artifactId>samplemodule</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>ideas-sample-module</name>
 
-	&lt;modules&gt;
-		&lt;module&gt;languages/sample-language&lt;/module&gt;
-	&lt;/modules&gt;
+	<modules>
+		<module>languages/sample-language</module>
+	</modules>
 	
-	&lt;properties&gt;
-		&lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
-	&lt;/properties&gt;
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
 
-&lt;/project&gt;
-</pre>
+</project>
+```
 
 Structure
 ----------
@@ -97,112 +97,112 @@ En este punto hay que añadir el subproyecto, configurarlo y añadir los documen
 
 Este es el POM del subproyecto. Aquí habrá que configurar el subproyecto en sí, incluyendo cualquier dependencia y repositorio necesario. Se pueden ver ejemplos complejos en alguno de los módulos existentes (ver [[Estructura y repositorios de los proyectos]]), pero para este ejemplo bastará con el siguiente POM:
 
-<pre>
-&lt;project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-	&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+	<modelVersion>4.0.0</modelVersion>
 	
-	&lt;parent&gt;
-		&lt;groupId&gt;es.us.isa.ideas.sample&lt;/groupId&gt;
-		&lt;artifactId&gt;samplemodule&lt;/artifactId&gt;
-		&lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-		&lt;relativePath&gt;./../../pom.xml&lt;/relativePath&gt;
-	&lt;/parent&gt;
+	<parent>
+		<groupId>es.us.isa.ideas.sample</groupId>
+		<artifactId>samplemodule</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+		<relativePath>./../../pom.xml</relativePath>
+	</parent>
 	
-	&lt;groupId&gt;es.us.isa.ideas.module.language.sample&lt;/groupId&gt;
-	&lt;artifactId&gt;sample-language&lt;/artifactId&gt;
-	&lt;packaging&gt;war&lt;/packaging&gt;
+	<groupId>es.us.isa.ideas.module.language.sample</groupId>
+	<artifactId>sample-language</artifactId>
+	<packaging>war</packaging>
 
-	&lt;name&gt;sample-language&lt;/name&gt;
+	<name>sample-language</name>
 
-	&lt;!-- Properties --&gt;
-	&lt;properties&gt;
-		&lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
-    	&lt;project.reporting.outputEncoding&gt;UTF-8&lt;/project.reporting.outputEncoding&gt;
-		&lt;!--- VERSIONING --&gt;
-		&lt;java.version&gt;1.6&lt;/java.version&gt;
-		&lt;ideas.version&gt;0.0.1-SNAPSHOT&lt;/ideas.version&gt;
-	&lt;/properties&gt;
+	<!-- Properties -->
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    	<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<!--- VERSIONING -->
+		<java.version>1.6</java.version>
+		<ideas.version>0.0.1-SNAPSHOT</ideas.version>
+	</properties>
 	
-	&lt;!-- Repositories to download components and plugins --&gt;
-	&lt;pluginRepositories&gt;
-		&lt;pluginRepository&gt;
-			&lt;id&gt;codehaus-snapshots&lt;/id&gt;
-			&lt;url&gt;http://ci.repository.codehaus.org/&lt;/url&gt;
-			&lt;releases&gt;
-				&lt;enabled&gt;false&lt;/enabled&gt;
-			&lt;/releases&gt;
-			&lt;snapshots&gt;
-				&lt;enabled&gt;true&lt;/enabled&gt;
-			&lt;/snapshots&gt;
-		&lt;/pluginRepository&gt;
-	&lt;/pluginRepositories&gt;
+	<!-- Repositories to download components and plugins -->
+	<pluginRepositories>
+		<pluginRepository>
+			<id>codehaus-snapshots</id>
+			<url>http://ci.repository.codehaus.org/</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</pluginRepository>
+	</pluginRepositories>
 	
-	&lt;repositories&gt;
+	<repositories>
 
-		&lt;repository&gt;
-			&lt;id&gt;org.springframework.maven.release&lt;/id&gt;
-			&lt;name&gt;Spring Maven Release Repository&lt;/name&gt;
-			&lt;url&gt;http://repo.springsource.org/release&lt;/url&gt;
-		&lt;/repository&gt;
+		<repository>
+			<id>org.springframework.maven.release</id>
+			<name>Spring Maven Release Repository</name>
+			<url>http://repo.springsource.org/release</url>
+		</repository>
 
-		&lt;repository&gt;
-			&lt;id&gt;central&lt;/id&gt;
-			&lt;url&gt;http://repo.maven.apache.org/maven2&lt;/url&gt;
-		&lt;/repository&gt;
+		<repository>
+			<id>central</id>
+			<url>http://repo.maven.apache.org/maven2</url>
+		</repository>
 		
-		&lt;!-- IDEAS repository --&gt;
-		&lt;repository&gt;
-			&lt;id&gt;ideas&lt;/id&gt;
-			&lt;url&gt;http://clinker.isagroup.es/nexus/content/repositories/ideas&lt;/url&gt;
-		&lt;/repository&gt;
+		<!-- IDEAS repository -->
+		<repository>
+			<id>ideas</id>
+			<url>http://clinker.isagroup.es/nexus/content/repositories/ideas</url>
+		</repository>
 
 
-	&lt;/repositories&gt;
+	</repositories>
 	
-	&lt;dependencies&gt;
+	<dependencies>
 
-		&lt;!-- IDEAS Dependencies --&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;es.us.isa.ideas&lt;/groupId&gt;
-			&lt;artifactId&gt;ideas-core&lt;/artifactId&gt;
-			&lt;version&gt;${ideas.version}&lt;/version&gt;
-		&lt;/dependency&gt;
+		<!-- IDEAS Dependencies -->
+		<dependency>
+			<groupId>es.us.isa.ideas</groupId>
+			<artifactId>ideas-core</artifactId>
+			<version>${ideas.version}</version>
+		</dependency>
 		
-		&lt;dependency&gt;
-			&lt;groupId&gt;es.us.isa.ideas.module.language&lt;/groupId&gt;
-			&lt;artifactId&gt;iagree-common&lt;/artifactId&gt;
-			&lt;version&gt;0.0.2-SNAPSHOT&lt;/version&gt;
-		&lt;/dependency&gt;
+		<dependency>
+			<groupId>es.us.isa.ideas.module.language</groupId>
+			<artifactId>iagree-common</artifactId>
+			<version>0.0.2-SNAPSHOT</version>
+		</dependency>
 		
-	&lt;/dependencies&gt;
+	</dependencies>
 	
-	&lt;!-- BUILD CONFIGURATION --&gt;
-	&lt;build&gt;
+	<!-- BUILD CONFIGURATION -->
+	<build>
 
-		&lt;plugins&gt;
-			&lt;!-- Maven Eclipse Plugin --&gt;
-			&lt;plugin&gt;
-				&lt;artifactId&gt;maven-eclipse-plugin&lt;/artifactId&gt;
-				&lt;configuration&gt;
-					&lt;wtpversion&gt;2.5&lt;/wtpversion&gt;
-				&lt;/configuration&gt;
-			&lt;/plugin&gt;
-			&lt;plugin&gt;
-				&lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
-				&lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;
-				&lt;version&gt;2.3.2&lt;/version&gt;
-				&lt;configuration&gt;
-					&lt;source&gt;${java.version}&lt;/source&gt;
-					&lt;target&gt;${java.version}&lt;/target&gt;
-				&lt;/configuration&gt;
-			&lt;/plugin&gt;
+		<plugins>
+			<!-- Maven Eclipse Plugin -->
+			<plugin>
+				<artifactId>maven-eclipse-plugin</artifactId>
+				<configuration>
+					<wtpversion>2.5</wtpversion>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>2.3.2</version>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+				</configuration>
+			</plugin>
 
-		&lt;/plugins&gt;
-	&lt;/build&gt;
-&lt;/project&gt;
-</pre>
+		</plugins>
+	</build>
+</project>
+```
 
 ### (2) language_manifest.json
 
@@ -210,31 +210,31 @@ Este documento describe el lenguaje con el que se va a trabajar. Se puede profun
 
 Para nuestro ejemplo, diseñaremos un lenguaje para ficheros con extensión **.sample**, con un solo formato “**sample_format**”. Supondremos que existe un modo de sintaxis de Ace **mode-sample.js** definido como **ace/mode/sample-mode**. En esta guía no se cubrirá la implementación de un nuevo modo de Ace. Para ello hay que dirigirse a http://ace.c9.io/. También tendrá una operación sobre el lenguaje identificada por **testSampleDocument** que se limitará a mostrar en un *alert* la respuesta del servidor.
 
-<pre>
+```json
 {
-	id: "sample-language",
-	extension: "sample",
-    name: "Sample Language",
-    formats: [
-	    {
-		    format: "sample_format",
-		    editorModeId: "ace/mode/sample",
-		    _editorModeURI: "mode-sample.js",
-		    checkLanguage: "true" 
-		}
-	],
-	operations: [
-		{
-			id: "testSampleDocument",
-			name: "Test this document",
-			data: {},
-			_remoteExecution: "true",
-			action: "function(result) {alert(result)}" 
-		}
-	],
-	inspectorLoader: "function(loader, format) {}" 
+        "id": "sample-language",
+        "extension": "sample",
+        "name": "Sample Language",
+        "formats": [
+            {
+                "format": "sample_format",
+                "editorModeId": "ace/mode/sample",
+                "_editorModeURI": "mode-sample.js",
+                "checkLanguage": "true"
+            }
+        ],
+        "operations": [
+            {
+                "id": "testSampleDocument",
+                "name": "Test this document",
+                "data": {},
+                "_remoteExecution": "true",
+                "action": "function(result) {alert(result)}"
+            }
+        ],
+        "inspectorLoader": "function(loader, format) {}"
 }
-</pre>
+```
 
 ### (3) mode-sample.js
 
@@ -248,48 +248,48 @@ Para nuestro ejemplo nos bastaría con utilizar el existente [[Ejemplo de config
 
 A continuación se muestra la configuración del servlet de Spring MVC:
 
-<pre>
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context" xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:jpa="http://www.springframework.org/schema/data/jpa"
 xmlns:tx="http://www.springframework.org/schema/tx" xmlns:security="http://www.springframework.org/schema/security"
 xsi:schemaLocation=
-"http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.2.xsd http://www.springframework.org/schema/data/jpa http://www.springframework.org/schema/data/jpa/spring-jpa-1.1.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.2.xsd http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-3.2.xsd"&gt;
+"http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.2.xsd http://www.springframework.org/schema/data/jpa http://www.springframework.org/schema/data/jpa/spring-jpa-1.1.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.2.xsd http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-3.2.xsd">
 
-	&lt;context:component-scan base-package="es.us.isa.ideas.controller" /&gt;
+	<context:component-scan base-package="es.us.isa.ideas.controller" />
 	
-	&lt;mvc:annotation-driven /&gt;
+	<mvc:annotation-driven />
 
-&lt;/beans&gt;
-</pre>
+</beans>
+```
 
 ### (6) web.xml
 
 El contenido del fichero *web.xml* para este proyecto sería el siguiente:
 
-<pre>
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5"&gt;
-  &lt;display-name&gt;ideas-sample-module&lt;/display-name&gt;
-  &lt;servlet&gt;
-    &lt;servlet-name&gt;mvc-dispatcher&lt;/servlet-name&gt;
-    &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
-    &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
-  &lt;/servlet&gt;
-  &lt;servlet-mapping&gt;
-    &lt;servlet-name&gt;mvc-dispatcher&lt;/servlet-name&gt;
-    &lt;url-pattern&gt;/&lt;/url-pattern&gt;
-  &lt;/servlet-mapping&gt;
-  &lt;context-param&gt;
-    &lt;param-name&gt;contextConfigLocation&lt;/param-name&gt;
-    &lt;param-value&gt;/WEB-INF/mvc-dispatcher-servlet.xml&lt;/param-value&gt;
-  &lt;/context-param&gt;
-  &lt;listener&gt;
-    &lt;listener-class&gt;org.springframework.web.context.ContextLoaderListener&lt;/listener-class&gt;
-  &lt;/listener&gt;
-&lt;/web-app&gt;
-</pre>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5">
+  <display-name>ideas-sample-module</display-name>
+  <servlet>
+    <servlet-name>mvc-dispatcher</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>mvc-dispatcher</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+  <context-param>
+    <param-name>contextConfigLocation</param-name>
+    <param-value>/WEB-INF/mvc-dispatcher-servlet.xml</param-value>
+  </context-param>
+  <listener>
+    <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+  </listener>
+</web-app>
+```
       
 
 Actualización proyecto
@@ -307,7 +307,7 @@ Crear controlador para soportar lenguaje
 -   Crear un paquete, por ejemplo, es.us.isa.ideas.controller.sample (**¡OJO!** Tal y como se ha configurado el servlet de Spring MVC en el apartado anterior, el paquete siempre debe empezar por **es.us.isa.ideas.controller**)
 -   Crear una clase para soportar el lenguaje que extienda a [[BaseLanguageController]]:
 
-<pre>
+```java
     package es.us.isa.ideas.controller.sample;
 
     import java.util.Map;
@@ -342,7 +342,7 @@ Crear controlador para soportar lenguaje
             return null;
         }
     }
-</pre>
+```
 
 Tal y como se detalla en la [[API REST]], es responsabilidad del desarrollador dar una implementación a los 3 métodos, devolviendo siempre un objeto de tipo AppResponse.
 
@@ -363,3 +363,46 @@ Los módulos están pensados para desplegarse en conjunto con IDEAS-Studio, aunq
 ![](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/img/languageResponse.png)
 
 En este punto ya está implementado un módulo sencillo. A partir de aquí es necesario implementar los puntos concretos de la [[API REST]] según sea necesario.
+
+### Integrating & testing new modules
+
+1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the new module:
+  * **label**: "new module".
+  * **description**: module ID. 
+  * _OPTIONAL_. Include collaborators.
+
+2. When release manager has created the new github repository, he will give you the new repository information via issue response. You will have to commit your changes to this repository.
+
+3. When you have finished working on the module, create module tests:  
+  To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. This controller will use the default configuration, so it is required that you comply with this structure:
+  * Create a package _tests_ under _src/main/resources/_ folder.
+    * Create a new file called _tests.json_. [Example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-testsjson-from-iagree-template-language).
+  * Create a package _tests.resources_ 
+    * Put here your resource files. [Example of test structure](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#example-of-test-structure). 
+    
+  According to the _tests.json_ file, you have to specify 6 parameters:
+  * **id**: specify an id for this test case.
+  * **description**: description of the module operation to test.  
+  * **opUri**: module operation URI (it usually follows this pattern: _/language/operation/[operation id]/execute_)
+  * **opMethod**: http method of the operation controller (_GET_, _POST_, etc.)
+  * **parameters**: specified parameters for the module operation
+    * **id**: module operation id.
+    * **content**: this field is not required since here we will load the content of the _fileUri_ parameter automatically.
+    * **fileUri**: URI of the resource file required by this test. (it has to follow this pattern: _/tests/resource/[file extension]/[file name]_
+  * **results**: it contains the valid response returned by the _executeOperation_ method of your language controller. If more than one are specified, new response will be compared with each one.
+    * **status**: response status (_OK_, _OK_PROBLEMS_, etc.).
+    * **message**: response message.
+    * **htmlMessage**: response message with html content.
+    * **data**: data returned by executing this operation.
+    * **context**: response context.
+    * **fileUri**: URI of the resource file used by this operation.
+    * **annotations**: annotations information to show in the editor.
+    * **customStruct**: additional custom structure data.
+
+4. In the _ideas-studio_ project, update the _studio-configuration_ file by adding the new module information in the _languages_ section:
+  * **Module ID**, i.e. "iagree-template-language".
+  * **Module URI**, i.e. "/ideas-iagree-template-language".
+
+5. Open a Pull Request to commit the new studio-configuration.
+
+6. Send module WAR to release manager.
