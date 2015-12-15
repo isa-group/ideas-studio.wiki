@@ -406,3 +406,74 @@ En este punto ya está implementado un módulo sencillo. A partir de aquí es ne
 5. Open a Pull Request to commit the new studio-configuration.
 
 6. Send module WAR to release manager.
+
+## Attached
+
+### Example of _tests.json_ (from iagree-template-language)
+```json
+[
+    {
+        "id": "valid",
+        "description": "Execute the valid operation for a valid document",
+        "opUri": "/language/operation/checkConsistency/execute",
+        "opMethod": "POST",
+        "parameters":
+                {
+                    "id": "checkConsistency",
+                    "content": "",
+                    "fileUri": "/tests/resource/at/iagree-core"
+                },
+        "results": [
+            {
+                "status": "OK",
+                "message": "<pre><b>The document is consistent.</b></pre>",
+                "htmlMessage": null,
+                "data": null,
+                "context": null,
+                "fileUri": "/tests/resource/at/iagree-core",
+                "annotations": null,
+                "customStruct": null
+            }
+        ]
+    },
+    {
+        "id": "inconsistent",
+        "description": "Execute the valid operation for an inconsistent document",
+        "opUri": "/language/operation/checkConsistency/execute",
+        "opMethod": "POST",
+        "parameters":
+                {
+                    "id": "checkConsistency",
+                    "content": "",
+                    "fileUri": "/tests/resource/at/iagree-inconsistent"
+                },
+        "results": [
+            {
+                "status": "OK_PROBLEMS",
+                "message": "<pre><b>The document is not consistent.</b>\n[C3, C2]</pre>",
+                "htmlMessage": null,
+                "data": null,
+                "context": null,
+                "fileUri": "/tests/resource/at/iagree-inconsistent",
+                "annotations": null,
+                "customStruct": null
+            },
+            {
+                "status": "OK_PROBLEMS",
+                "message": "<pre><b>The document is not consistent.</b>\n[C2, C3]</pre>",
+                "htmlMessage": null,
+                "data": null,
+                "context": null,
+                "fileUri": "/tests/resource/at/iagree-inconsistent",
+                "annotations": null,
+                "customStruct": null
+            }
+        ]
+    },
+    ...
+]
+```
+
+### Example of test structure
+
+![iagree-template-language test structure](https://i.gyazo.com/3bad35de61dc94aaabd13a8fe52e721a.png)
