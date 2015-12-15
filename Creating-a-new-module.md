@@ -7,11 +7,11 @@ The most practical process is to use one of the existing modules, such as the ba
 Simple creation process
 ============================
 
-1. Use module "ideas-basic-language" as an example, it supports files of differents formats: *.txt*, *.html*, etc.
-2. If we consider the module "ideas-plaintext-language", in *src/main/webapp/WEB-INF/classes* we will find:
+1. Use module [ideas-module-sample](https://github.com/isa-group/ideas-module-sample) as an example, it supports files of format: *.sample*.
+2. If we consider the language "ideas-language-sample", in *src/main/webapp/WEB-INF/classes* we will find:
   1. Directory [modes] that includes all syntax highlighters (javascript) required by Ace editor.
-  2. File [language_manifest.json] that specifies the characteristics, operations and formats supported by the language module.
-3. On *ideas-plaintext-language/src/main/java/es.us.isa.ideas.controller.plaintxt* you will find the controller that should be implemented with the minimal functionality. It contains 3 methods:
+  2. File [language_manifest.json] that specifies the features, operations and formats supported by the language module.
+3. On *ideas-language-sample/src/main/java/es.us.isa.ideas.controller.sample* you will find the controller that should be implemented with the minimal functionality. It contains 3 methods:
   1. **executeOperation():** implements analysis operations.
   2. **checkLanguage():** implements parsing to ensure that the language is well formed in terms of syntax.
   3. **convertFormat():** implements the conversion between formats of the same language, eg html-xml.
@@ -30,7 +30,7 @@ It is a language dummy, since the only aim of the guide is to understand the pro
 Create project
 --------------
 
-- Create a new Maven project: File&gt;New&gt;Other&gt;Maven Project.
+- Create a new Maven project: File > New > Other > Maven Project.
 - Mark the "Create a single project (skip archetype selection)".
 - Set "Packaging" to POM. Use the following example parameters:
 
@@ -212,27 +212,32 @@ Para nuestro ejemplo, diseñaremos un lenguaje para ficheros con extensión **.s
 
 ```json
 {
-        "id": "sample-language",
-        "extension": "sample",
-        "name": "Sample Language",
-        "formats": [
-            {
-                "format": "sample_format",
-                "editorModeId": "ace/mode/sample",
-                "_editorModeURI": "mode-sample.js",
-                "checkLanguage": "true"
-            }
-        ],
-        "operations": [
-            {
-                "id": "testSampleDocument",
-                "name": "Test this document",
-                "data": {},
-                "_remoteExecution": "true",
-                "action": "function(result) {alert(result)}"
-            }
-        ],
-        "inspectorLoader": "function(loader, format) {}"
+    "id": "ideas-sample-language",
+    "extension": "sample",
+    "name": "SampleDoc",
+    "formats": [
+        {
+            "format": "sample_format",
+            "editorModeId": "ace/mode/sample",
+            "_editorModeURI": "mode-sample.js",
+            "editorThemeId": "ace/theme/sample",
+            "_editorThemeURI": "theme-sample.js",
+            "checkLanguage": "false"
+        }
+    ],
+    "operations": [
+        {
+            "id": "test",
+            "name": "Test this document",
+            "data": {},
+            "_remoteExecution": "true",
+            "action": "function(operation, fileUri, result) {console.log(result);}"
+        }
+
+    ],
+    "templateProjects": null,
+    "templateFiles": null,
+    "inspectorLoader": "function(loader, format) {}"
 }
 ```
 
@@ -252,14 +257,23 @@ A continuación se muestra la configuración del servlet de Spring MVC:
 <?xml version="1.0" encoding="UTF-8"?>
 
 <beans xmlns="http://www.springframework.org/schema/beans"
-xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context" xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:jpa="http://www.springframework.org/schema/data/jpa"
-xmlns:tx="http://www.springframework.org/schema/tx" xmlns:security="http://www.springframework.org/schema/security"
-xsi:schemaLocation=
-"http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.2.xsd http://www.springframework.org/schema/data/jpa http://www.springframework.org/schema/data/jpa/spring-jpa-1.1.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.2.xsd http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-3.2.xsd">
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:jpa="http://www.springframework.org/schema/data/jpa"
+       xmlns:tx="http://www.springframework.org/schema/tx" xmlns:security="http://www.springframework.org/schema/security"
+       xsi:schemaLocation="
+            http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd
+	    http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.2.xsd
+	    http://www.springframework.org/schema/data/jpa http://www.springframework.org/schema/data/jpa/spring-jpa-1.1.xsd
+	    http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.2.xsd
+	    http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-3.2.xsd            
+	">
 
-	<context:component-scan base-package="es.us.isa.ideas.controller" />
+    <context:component-scan base-package="es.us.isa.ideas.controller" />
 	
-	<mvc:annotation-driven />
+    <mvc:resources mapping="/**" location="/"/>
+
+    <mvc:annotation-driven />
 
 </beans>
 ```
@@ -270,24 +284,27 @@ El contenido del fichero *web.xml* para este proyecto sería el siguiente:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- * web.xml * * Copyright (C) 2012 Universidad de Sevilla * * The use 
+of this project is hereby constrained to the conditions of the * TDG Licence, 
+a copy of which you may download from * http://www.tdg-seville.info/License.html -->
 <web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5">
-  <display-name>ideas-sample-module</display-name>
-  <servlet>
-    <servlet-name>mvc-dispatcher</servlet-name>
-    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-    <load-on-startup>1</load-on-startup>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>mvc-dispatcher</servlet-name>
-    <url-pattern>/</url-pattern>
-  </servlet-mapping>
-  <context-param>
-    <param-name>contextConfigLocation</param-name>
-    <param-value>/WEB-INF/mvc-dispatcher-servlet.xml</param-value>
-  </context-param>
-  <listener>
-    <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
-  </listener>
+    <display-name>ideas-language-sample</display-name>
+    <servlet>
+        <servlet-name>mvc-dispatcher</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>mvc-dispatcher</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>/WEB-INF/mvc-dispatcher-servlet.xml</param-value>
+    </context-param>
+    <listener>
+        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+    </listener>
 </web-app>
 ```
       
@@ -310,38 +327,56 @@ Crear controlador para soportar lenguaje
 ```java
     package es.us.isa.ideas.controller.sample;
 
-    import java.util.Map;
-    import org.springframework.stereotype.Controller;
-    import org.springframework.web.bind.annotation.RequestMapping;
-    import es.us.isa.ideas.common.AppResponse;
-    import es.us.isa.ideas.module.controller.BaseLanguageController;
+import es.us.isa.ideas.module.common.AppResponse;
+import es.us.isa.ideas.module.common.AppResponse.Status;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
-    @Controller
-    @RequestMapping("/language")
-    public class SampleLanguageController extends BaseLanguageController {
+import es.us.isa.ideas.module.controller.BaseLanguageController;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 
-        @RequestMapping(value = "/operation/{id}/execute", 
-        method = RequestMethod.POST)
-        @ResponseBody
-        public AppResponse executeOperation(String id, String content, String fileUri, Map data) {
-            // TODO Auto-generated method stub
-            return null;
+@Controller
+@RequestMapping("/language")
+public class SampleLanguageController extends BaseLanguageController {
+
+    @RequestMapping(value = "/operation/{id}/execute", method = RequestMethod.POST)
+    @ResponseBody
+    @Override
+    public AppResponse executeOperation(String id, String content, String fileUri, String auxArg0) {
+
+        AppResponse appResponse = new AppResponse();
+        appResponse.setFileUri(fileUri);
+
+        if (id.equals("test")) {
+            String key = "hello world";
+            if (content.toLowerCase().contains(key)) {
+                appResponse.setHtmlMessage("<pre><b>This is a valid document.</b></pre>");
+                appResponse.setStatus(Status.OK);
+            } else {
+                appResponse.setHtmlMessage("<pre><b>This is an invalid document.</b><br>Please, add the string \"" + key + "\" to validate your document.</pre>");
+                appResponse.setStatus(Status.OK_PROBLEMS);
+            }
         }
 
-        @RequestMapping(value = "/format/{format}/checkLanguage", method = RequestMethod.POST)
-        @ResponseBody
-        public AppResponse checkLanguage(String format, String content, String fileUri) {
-            // TODO Auto-generated method stub
-            return null;
-        }
-
-        @RequestMapping(value = "/convert", method = RequestMethod.POST)
-        @ResponseBody
-        public AppResponse convertFormat(String currentFormat, String desiredFormat, String fileUri, String content) {
-            // TODO Auto-generated method stub
-            return null;
-        }
+        return appResponse;
     }
+
+    @RequestMapping(value = "/format/{format}/checkLanguage", method = RequestMethod.POST)
+    @ResponseBody
+    @Override
+    public AppResponse checkLanguage(String id, String content, String fileUri) {
+        throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    @RequestMapping(value = "/convert", method = RequestMethod.POST)
+    @ResponseBody
+    @Override
+    public AppResponse convertFormat(String currentFormat, String desiredFormat, String fileUri, String content) {
+        throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+}
 ```
 
 Tal y como se detalla en la [[API REST]], es responsabilidad del desarrollador dar una implementación a los 3 métodos, devolviendo siempre un objeto de tipo AppResponse.
@@ -413,67 +448,32 @@ En este punto ya está implementado un módulo sencillo. A partir de aquí es ne
 ```json
 [
     {
-        "id": "valid",
-        "description": "Execute the valid operation for a valid document",
-        "opUri": "/language/operation/checkConsistency/execute",
+        "id": "test",
+        "description": "Test this document",
+        "opUri": "/language/operation/test/execute",
         "opMethod": "POST",
         "parameters":
                 {
-                    "id": "checkConsistency",
+                    "id": "test",
                     "content": "",
-                    "fileUri": "/tests/resource/at/iagree-core"
+                    "fileUri": "/tests/resource/sample/doc1"
                 },
         "results": [
             {
                 "status": "OK",
-                "message": "<pre><b>The document is consistent.</b></pre>",
-                "htmlMessage": null,
+                "message": null,
+                "htmlMessage": "<pre><b>This is a valid document.</b></pre>",
                 "data": null,
                 "context": null,
-                "fileUri": "/tests/resource/at/iagree-core",
+                "fileUri": "/tests/resource/sample/doc1",
                 "annotations": null,
                 "customStruct": null
             }
         ]
-    },
-    {
-        "id": "inconsistent",
-        "description": "Execute the valid operation for an inconsistent document",
-        "opUri": "/language/operation/checkConsistency/execute",
-        "opMethod": "POST",
-        "parameters":
-                {
-                    "id": "checkConsistency",
-                    "content": "",
-                    "fileUri": "/tests/resource/at/iagree-inconsistent"
-                },
-        "results": [
-            {
-                "status": "OK_PROBLEMS",
-                "message": "<pre><b>The document is not consistent.</b>\n[C3, C2]</pre>",
-                "htmlMessage": null,
-                "data": null,
-                "context": null,
-                "fileUri": "/tests/resource/at/iagree-inconsistent",
-                "annotations": null,
-                "customStruct": null
-            },
-            {
-                "status": "OK_PROBLEMS",
-                "message": "<pre><b>The document is not consistent.</b>\n[C2, C3]</pre>",
-                "htmlMessage": null,
-                "data": null,
-                "context": null,
-                "fileUri": "/tests/resource/at/iagree-inconsistent",
-                "annotations": null,
-                "customStruct": null
-            }
-        ]
-    },
-    ...
+    }
 ]
 ```
 
 ### Example of test structure
 
-![iagree-template-language test structure](https://i.gyazo.com/3bad35de61dc94aaabd13a8fe52e721a.png)
+![test structure](https://i.gyazo.com/3bad35de61dc94aaabd13a8fe52e721a.png)
