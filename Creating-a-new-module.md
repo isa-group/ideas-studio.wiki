@@ -43,22 +43,21 @@ Create project
 
 
 ```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	
-	<modelVersion>4.0.0</modelVersion>
-	<groupId>es.us.isa.ideas.sample</groupId>
-	<artifactId>samplemodule</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<packaging>pom</packaging>
-	<name>ideas-sample-module</name>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>es.us.isa.ideas.module</groupId>
+    <artifactId>ideas-module-sample</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>ideas-module-sample</name>
 
-	<modules>
-		<module>languages/sample-language</module>
-	</modules>
-	
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	</properties>
+    <modules>
+        <module>languages/ideas-language-sample</module>
+    </modules>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
 
 </project>
 ```
@@ -100,45 +99,27 @@ Este es el POM del subproyecto. Aquí habrá que configurar el subproyecto en s�
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-
 	<modelVersion>4.0.0</modelVersion>
-	
 	<parent>
-		<groupId>es.us.isa.ideas.sample</groupId>
-		<artifactId>samplemodule</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
+		<groupId>es.us.isa.ideas.module</groupId>
+		<artifactId>ideas-module-sample</artifactId>
+		<version>1.0.0</version>
 		<relativePath>./../../pom.xml</relativePath>
 	</parent>
-	
-	<groupId>es.us.isa.ideas.module.language.sample</groupId>
-	<artifactId>sample-language</artifactId>
+        
+        <groupId>es.us.isa.ideas.module.sample</groupId>
+	<artifactId>ideas-language-sample</artifactId>
 	<packaging>war</packaging>
-
-	<name>sample-language</name>
 
 	<!-- Properties -->
 	<properties>
+		<ideas-base-module.version>0.7</ideas-base-module.version>
+		<aml.version>0.9.1-SNAPSHOT</aml.version>
+		<java.version>1.7</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    	<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<!--- VERSIONING -->
-		<java.version>1.6</java.version>
-		<ideas.version>0.0.1-SNAPSHOT</ideas.version>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 	</properties>
-	
-	<!-- Repositories to download components and plugins -->
-	<pluginRepositories>
-		<pluginRepository>
-			<id>codehaus-snapshots</id>
-			<url>http://ci.repository.codehaus.org/</url>
-			<releases>
-				<enabled>false</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
-		</pluginRepository>
-	</pluginRepositories>
-	
+
 	<repositories>
 
 		<repository>
@@ -151,54 +132,63 @@ Este es el POM del subproyecto. Aquí habrá que configurar el subproyecto en s�
 			<id>central</id>
 			<url>http://repo.maven.apache.org/maven2</url>
 		</repository>
-		
+
 		<!-- IDEAS repository -->
 		<repository>
-			<id>ideas</id>
-			<url>http://clinker.isagroup.es/nexus/content/repositories/ideas</url>
+			<id>ideas-base-module</id>
+			<url>https://github.com/isa-group/ideas-base-module</url>
 		</repository>
 
-
 	</repositories>
-	
+
 	<dependencies>
 
 		<!-- IDEAS Dependencies -->
 		<dependency>
 			<groupId>es.us.isa.ideas</groupId>
-			<artifactId>ideas-core</artifactId>
-			<version>${ideas.version}</version>
+			<artifactId>ideas-base-module</artifactId>
+			<version>${ideas-base-module.version}</version>
 		</dependency>
-		
-		<dependency>
-			<groupId>es.us.isa.ideas.module.language</groupId>
-			<artifactId>iagree-common</artifactId>
-			<version>0.0.2-SNAPSHOT</version>
-		</dependency>
-		
-	</dependencies>
-	
-	<!-- BUILD CONFIGURATION -->
-	<build>
 
+		<!-- Javax -->
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>servlet-api</artifactId>
+			<version>2.5</version>
+		</dependency>
+
+		<dependency>
+			<groupId>es.us.isa</groupId>
+			<artifactId>aml</artifactId>
+			<version>${aml.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.11</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.antlr</groupId>
+			<artifactId>antlr4-runtime</artifactId>
+			<version>4.5</version>
+			<scope>compile</scope>
+		</dependency>
+
+	</dependencies>
+
+	<build>
 		<plugins>
-			<!-- Maven Eclipse Plugin -->
-			<plugin>
-				<artifactId>maven-eclipse-plugin</artifactId>
-				<configuration>
-					<wtpversion>2.5</wtpversion>
-				</configuration>
-			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>2.3.2</version>
+				<version>3.2</version>
 				<configuration>
 					<source>${java.version}</source>
 					<target>${java.version}</target>
 				</configuration>
 			</plugin>
-
 		</plugins>
 	</build>
 </project>
