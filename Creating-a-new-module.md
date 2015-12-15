@@ -391,6 +391,7 @@ En este punto ya está implementado un módulo sencillo. A partir de aquí es ne
 
 # Integration & testing
 
+First, you have to setup git to use the [gitignore_global](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#gitignore_global) gitignore file.
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the new module:
   * **label**: "new module".
   * **description**: module ID. 
@@ -434,7 +435,43 @@ En este punto ya está implementado un módulo sencillo. A partir de aquí es ne
 
 ## Attached
 
-### Example of _tests.json_ (from iagree-template-language)
+### gitignore_global
+
+```txt
+#Ignore files build by Eclipse/Netbeans
+.classpath
+.project
+.DS_Store
+.gitignore
+.settings/
+target/
+*develop-configuration.json
+*nb-configuration.xml
+#ignore thumbnails created by windows
+Thumbs.db
+#Ignore files build by Visual Studio
+*.obj
+*.exe
+*.pdb
+*.user
+*.aps
+*.pch
+*.vspscc
+*_i.c
+*_p.c
+*.ncb
+*.suo
+*.tlb
+*.tlh
+*.bak
+*.cache
+*.ilk
+*.log
+*.dll
+*.lib
+*.sbr
+```
+### Example of _tests.json_ (from ideas-language-sample)
 ```json
 [
     {
