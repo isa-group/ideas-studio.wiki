@@ -65,7 +65,8 @@ Create project
 Structure
 ----------
 
-En este punto hay que añadir el subproyecto, configurarlo y añadir los documentos necesarios para el correcto funcionamiento del módulo. La estructura necesaria aparece a continuación, con los archivos destacados marcados en negritas y numerados, para poder entrar en detalle más tarde:
+
+At this point we have to add the subproject to our workspace and configure it. The project structure is shown below, with the most important files in bold:
 
 -   ideas-module-sample
     -   pom.xml
@@ -94,7 +95,7 @@ En este punto hay que añadir el subproyecto, configurarlo y añadir los documen
 
 ### (1) pom.xml
 
-Este es el POM del subproyecto. Aquí habrá que configurar el subproyecto en sí, incluyendo cualquier dependencia y repositorio necesario. Se pueden ver ejemplos complejos en alguno de los módulos existentes (ver [[Estructura y repositorios de los proyectos]]), pero para este ejemplo bastará con el siguiente POM:
+This is subproject POM. Here you will have to configure the subproject, including any necessary dependency and/or repository.
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -196,9 +197,8 @@ Este es el POM del subproyecto. Aquí habrá que configurar el subproyecto en s�
 
 ### (2) language_manifest.json
 
-Este documento describe el lenguaje con el que se va a trabajar. Se puede profundizar estudiando el modelo de la [[API REST]], mirando un [[Ejemplo de “language_manifest.json”]] más completo, leyendo el apartado de diseño de la página principal de la wiki, o estudiando alguno de los módulos existentes.
-
-Para nuestro ejemplo, diseñaremos un lenguaje para ficheros con extensión **.sample**, con un solo formato “**sample**”. Supondremos que existe un modo de sintaxis de Ace **mode-sample.js** definido como **ace/mode/sample**. En esta guía no se cubrirá la implementación de un nuevo modo de Ace. Para ello hay que dirigirse a http://ace.c9.io/. También tendrá una operación sobre el lenguaje identificada por **test** que se limitará a mostrar en *consola* la respuesta del servidor.
+This document describes the language that we are going to work on.
+For our example, we will design a language for file with extension **.sample**, with a single format "**sample**". We will assume that there is a ACE syntax mode **mode-sample.js** defined at **ace/mode/sample**. This guide won't cover the implementation of a new ACE mode. For this, visit http://ace.c9.io/. It will also have an operation that will display on console the server response.
 
 ```json
 {
@@ -233,15 +233,41 @@ Para nuestro ejemplo, diseñaremos un lenguaje para ficheros con extensión **.s
 
 ### (3) mode-sample.js
 
-Dentro de *modes*, deben existir los modos de sintaxis de Ace. Como se ha mencionado anteriormente, esta guía no cubrirá su implementación, para ello deberá consultar la documentación incluida en el sitio del editor: https://ace.c9.io/#nav=higlighter.
+This document defines the Ace syntax. As mentioned previously, this guide does not cover implementation, it should refer to the documentation included within the publisher's site: https://ace.c9.io/#nav=higlighter.
 
 ### (4) security.xml
 
-Para nuestro ejemplo nos bastaría con utilizar el existente [[Ejemplo de configuración de seguridad para módulos de lenguaje]].
+Default security.xml:
+´´´xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:security="http://www.springframework.org/schema/security"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+	http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd		
+        http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-3.2.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd		
+      ">
+
+    <security:http auto-config="true" use-expressions="true">
+
+        <security:intercept-url pattern="/**" access="permitAll"
+                                requires-channel="https" />
+
+        <security:port-mappings>
+            <security:port-mapping http="8888" https="8881" />
+        </security:port-mappings>
+
+    </security:http>
+
+</beans>
+´´´
 
 ### (5) mvc-dispatcher-servlet.xml
 
-A continuación se muestra la configuración del servlet de Spring MVC:
+The configuration of Spring MVC servlet:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -270,7 +296,7 @@ A continuación se muestra la configuración del servlet de Spring MVC:
 
 ### (6) web.xml
 
-El contenido del fichero *web.xml* para este proyecto sería el siguiente:
+The *web.xml* file contents this project is as follows:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -299,23 +325,23 @@ a copy of which you may download from * http://www.tdg-seville.info/License.html
 ```
       
 
-Actualización proyecto
+Updating project
 ----------------------
 
--   Una vez realizados los cambios en la estructura y configuración, hay que ejecutar Update Project: botón secundario sobre el proyecto &gt; Maven &gt; **Update Project**
--   Importar subproyecto en el workspace (si no existiera ya): File &gt; Import &gt; Existing Maven Projects
+- Once you have setup the configuration, run Update Project: Right-click on project > Maven > **Update Project**
+- Import subproject in the workspace (if it does not exist yet): File> Import> Existing Maven Projects
 
 ![](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/img/importMavenProject.png)
 
 
-Crear controlador para soportar lenguaje
+Create controller
 ----------------------------------------
 
--   Crear un paquete, por ejemplo, es.us.isa.ideas.controller.sample (**¡OJO!** Tal y como se ha configurado el servlet de Spring MVC en el apartado anterior, el paquete siempre debe empezar por **es.us.isa.ideas.controller**)
--   Crear una clase para soportar el lenguaje que extienda a [[BaseLanguageController]]:
+-   Create a package under _src/main/java_, for instance, es.us.isa.ideas.controller.sample (** WATCH OUT! ** As set Spring MVC servlet in the previous section, the package should always start with **es.us.isa.ideas.controller**)
+-   Creating a class to support the language that extends to [[BaseLanguageController]]:
 
 ```java
-    package es.us.isa.ideas.controller.sample;
+package es.us.isa.ideas.controller.sample;
 
 import es.us.isa.ideas.module.common.AppResponse;
 import es.us.isa.ideas.module.common.AppResponse.Status;
@@ -369,25 +395,25 @@ public class SampleLanguageController extends BaseLanguageController {
 }
 ```
 
-Tal y como se detalla en la [[API REST]], es responsabilidad del desarrollador dar una implementación a los 3 métodos, devolviendo siempre un objeto de tipo AppResponse.
+It is responsability of the developer implement of the 3 methods, always returning an object of type AppResponse.
 
-Despliegue del módulo
+Deploying the module
 ---------------------
 
-Los módulos están pensados para desplegarse en conjunto con IDEAS-Studio, aunque para probarlo basta con desplegarlo por separado. Para este ejemplo usaremos simplemente el navegador web para comprobar que el módulo funciona correctamente. También se podría usar alguna aplicación para probar interfaces REST, por ejemplo POSTMAN: https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm
+The modules are designed for deployment in conjunction with IDEAS-Studio, but you can test them deploying separately. For this example, simply use a web browser to verify that the module is running properly. You could also use some application to test REST interfaces, for example POSTMAN: https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm
 
-### Prueba en servidor embebido de Eclipse
+### Embedded server Eclipse Test
 
--   Crear un nuevo servidor tomcat o usar uno existente.
--   Añadir el módulo sample-language.
--   Realizar un Maven Install para compilar los cambios.
--   Ejecutar servidor embebido
--   En una ventana de navegador, introducir: https://localhost:8181/sample-language/language
--   Debe devolver una respuesta en JSON con la estructura del lenguaje:
+- Create a new tomcat server or use an existing one.
+- Add the ideas-language-sample module.
+- Perform Install Maven to compile the changes.
+- Run embedded server.
+- In the browser, type: https://localhost:8181/ideas-language-sample/language
+- You must return a JSON response with the language structure:
 
 ![](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/img/languageResponse.png)
 
-En este punto ya está implementado un módulo sencillo. A partir de aquí es necesario implementar los puntos concretos de la [[API REST]] según sea necesario.
+At this point, you have been implemented a simple module. From here, you need to implement the specific points of the [[REST API]] as needed.
 
 # Integration & testing
 
