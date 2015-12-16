@@ -406,15 +406,15 @@ First, you have to setup git to use the *[gitignore_global](https://github.com/i
   * Create a package _tests.resources_ 
     * Put here your resource files. [Example of test structure](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#example-of-test-structure). 
     
-  According to the _tests.json_ file [(example of _tests.json_)](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#example-of-testsjson-from-iagree-template-language), you have to specify 6 parameters:
-  * **id**: specify an id for this test case.
+  According to the _tests.json_ file [(example of _tests.json_)](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#example-of-testsjson-from-iagree-template-language), you have to specify a test block for each module operation. Each block has 6 parameters:
+  * **id**: operation id.
   * **description**: description of the module operation to test.  
-  * **opUri**: module operation URI (it usually follows this pattern: _/language/operation/[operation id]/execute_)
-  * **opMethod**: http method of the operation controller (_GET_, _POST_, etc.)
-  * **parameters**: specified parameters for the module operation
-    * **id**: module operation id.
+  * **opUri**: module operation URI (it usually follows this pattern: _/language/operation/[operation id]/execute_).
+  * **opMethod**: http method of the operation controller (_GET_, _POST_, etc.).
+  * **parameters**: specified parameters for the module operation.
+    * **id**: operation id.
     * **content**: this field is not required since here we will load the content of the _fileUri_ parameter automatically.
-    * **fileUri**: URI of the resource file required by this test. (it has to follow this pattern: _/tests/resource/[file extension]/[file name]_
+    * **fileUri**: URI of the resource file required by this test. (it has to follow this pattern: _/tests/resource/[file extension]/[file name]_.
   * **results**: it contains the valid response returned by the _executeOperation_ method of your language controller. If more than one are specified, new response will be compared with each one.
     * **status**: response status (_OK_, _OK_PROBLEMS_, etc.).
     * **message**: response message.
