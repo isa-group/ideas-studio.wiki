@@ -270,7 +270,7 @@ Default security.xml:
 
 The configuration of Spring MVC servlet:
 
-```xml
+´´´xml
 <?xml version="1.0" encoding="UTF-8"?>
 
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -293,13 +293,13 @@ The configuration of Spring MVC servlet:
     <mvc:annotation-driven />
 
 </beans>
-```
+´´´
 
 ### (6) web.xml
 
 The *web.xml* file contents this project is as follows:
 
-```xml
+´´´xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- * web.xml * * Copyright (C) 2012 Universidad de Sevilla * * The use 
 of this project is hereby constrained to the conditions of the * TDG Licence, 
@@ -323,7 +323,7 @@ a copy of which you may download from * http://www.tdg-seville.info/License.html
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
     </listener>
 </web-app>
-```
+´´´
       
 
 Updating project
