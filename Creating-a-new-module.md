@@ -402,11 +402,11 @@ First, you have to setup git to use the *[gitignore_global](https://github.com/i
 3. When you have finished working on the module, create module tests:  
   To create a json-based module test, create a new empty controller that extends from _BaseTestModuleController_. This controller will use the default configuration, so it is required that you comply with this structure:
   * Create a package _tests_ under _src/main/resources/_ folder.
-    * Create a new file called _tests.json_. [Example of _tests.json_](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#example-of-testsjson-from-iagree-template-language).
+    * Create a new file called _tests.json_.
   * Create a package _tests.resources_ 
     * Put here your resource files. [Example of test structure](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#example-of-test-structure). 
     
-  According to the _tests.json_ file, you have to specify 6 parameters:
+  According to the _tests.json_ file [(Example of _tests.json_)](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#example-of-testsjson-from-iagree-template-language), you have to specify 6 parameters:
   * **id**: specify an id for this test case.
   * **description**: description of the module operation to test.  
   * **opUri**: module operation URI (it usually follows this pattern: _/language/operation/[operation id]/execute_)
