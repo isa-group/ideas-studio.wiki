@@ -391,12 +391,11 @@ En este punto ya está implementado un módulo sencillo. A partir de aquí es ne
 
 # Integration & testing
 
-First, you have to setup git to use the [gitignore_global](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#gitignore_global) gitignore file.
+First, you have to setup git to use the *[gitignore_global](https://github.com/isa-group/ideas-studio/wiki/Creating-a-new-module#gitignore_global)* gitignore file.
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the new module:
-  * **label**: "new module".
-  * **description**: module ID. 
-  * _OPTIONAL_. Include collaborators.
+  * **issue name**: "[new module] ideas-module-<module id>".
+  * **issue description**: Include collaborator(s) account username(s) of github.
 
 2. When release manager has created the new github repository, he will give you the new repository information via issue response. You will have to commit your changes to this repository.
 
