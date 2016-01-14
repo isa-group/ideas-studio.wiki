@@ -78,7 +78,7 @@ Follow this guide to setup IDEAS environment in your system.
 
     3. Create the database user with his respectively password, and give him privilege to access and modify the database.
 
-    4. Create ideas database basic schema by importing [ideas_db_dump.sql](http://clinker.isagroup.es/redmine/attachments/download/27/ideas_db_dump.sql).
+    4. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
 
 6.  **Deploy**:
 
@@ -111,7 +111,7 @@ Follow this guide to setup IDEAS environment in your system.
 
 ## Database
 
-The expected configuration for the database is specified in the `ideas-studio > src > main > resources > META-INF > persistence.xml`. The first time you execute IDEAS you can uncomment generation lines to create the tables in the database, or import the [ideas_db_dump.sql](http://clinker.isagroup.es/redmine/attachments/download/27/ideas_db_dump.sql) into the database.
+The expected configuration for the database is specified in the `ideas-studio > src > main > resources > META-INF > persistence.xml`. The first time you execute IDEAS you can uncomment generation lines to create the tables in the database, or import the [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql) into the database.
 
 ## Language module
 
