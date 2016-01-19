@@ -37,6 +37,8 @@ CREATE TABLE `Confirmation` (
   UNIQUE KEY `confirmationCode` (`confirmationCode`),
   KEY `FK86E9E05535D39501` (`researcher_id`),
   CONSTRAINT `FK86E9E05535D39501` FOREIGN KEY (`researcher_id`) REFERENCES `Researcher` (`id`)
+   	ON DELETE CASCADE
+    ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
@@ -57,6 +59,8 @@ CREATE TABLE `Experiment` (
   PRIMARY KEY (`id`),
   KEY `FK71BBB81D7956A1F6` (`owner_id`),
   CONSTRAINT `FK71BBB81D7956A1F6` FOREIGN KEY (`owner_id`) REFERENCES `Researcher` (`id`)
+   	ON DELETE CASCADE
+    ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
@@ -98,6 +102,8 @@ CREATE TABLE `Researcher` (
   PRIMARY KEY (`id`),
   KEY `FK3C2B9D5FFC733F2f37dafa8` (`userAccount_id`),
   CONSTRAINT `FK3C2B9D5FFC733F2f37dafa8` FOREIGN KEY (`userAccount_id`) REFERENCES `UserAccount` (`id`)
+ 	ON DELETE CASCADE
+    ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 LOCK TABLES `Researcher` WRITE;
@@ -158,6 +164,8 @@ CREATE TABLE `SocialNetworkConfiguration` (
   PRIMARY KEY (`id`),
   KEY `FK3B9FB495B3D38B74` (`actor_id`),
   CONSTRAINT `FK3B9FB495B3D38B74` FOREIGN KEY (`actor_id`) REFERENCES `Researcher` (`id`)
+   	ON DELETE CASCADE
+    ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
@@ -199,6 +207,8 @@ CREATE TABLE `UserAccount_authorities` (
   `authority` varchar(255) DEFAULT NULL,
   KEY `FKA380F224FFC733F2` (`UserAccount_id`),
   CONSTRAINT `FKA380F224FFC733F2` FOREIGN KEY (`UserAccount_id`) REFERENCES `UserAccount` (`id`)
+   	ON DELETE CASCADE
+    ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 LOCK TABLES `UserAccount_authorities` WRITE;
