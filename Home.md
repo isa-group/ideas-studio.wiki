@@ -2,17 +2,26 @@
 IDEAS is a Java application environment made up of three projects: 
 
 *  ideas-studio : https://github.com/isa-group/ideas-studio.git
+
+ideas-studio is a java web project which uses functionalities of ideas-repo, and it is ready to connect with modules containing different languages.
+
 *  ideas-base-module : https://github.com/isa-group/ideas-base-module.git
+
+ideas-base-module is a java library which collects functionality to create a language module. Every language module uses this library.
+
+
 *  ideas-repo : https://github.com/isa-group/ideas-repo.git
 
-These projects collect all the functionality of file management, users, etc., and they are ready to connect with modules containing different languages.
+ideas-repo is a java library which collects all the functionality of file management, user, etc…
+
+
 
 ## Design
 IDEAS is designed to be deployed independently to the language modules. Each language module is a standalone web application that provide a REST API that makes use of IDEAS.
 
 # Requirements
 1. [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) JDK 6 or 7. JRE won’t work. You will need JDK for developing with Maven.Developers.
-2. [Eclipse](http://www.eclipse.org/downloads/) for Java EE.
+2. [Eclipse](http://www.eclipse.org/downloads/) for Java EE or [Netbeans IDE](https://netbeans.org/downloads/)
 3. Tomcat 7 (**don't** use a higher or lower version). You can also use [XAMPP](https://www.apachefriends.org/es/download.html) if you are using Windows.
 4. MySQL. You can use [XAMPP](https://www.apachefriends.org/es/download.html).
 5. [SourceTree](https://www.sourcetreeapp.com/).
@@ -45,6 +54,13 @@ Follow this guide to setup IDEAS environment in your system.
     3.  When you import each project conducted a mvn install:
         Right click on the `Project > Run As > Maven install`
 
+
+3. **Netbeans IDE**
+    1. Once we have all the necessary products, we proceed to import it into Ecplise. First of all, Install Netbeans. You can download it from: https://netbeans.org/downloads/. You don’t have to download Maven because it is installed by default in Netbeans.
+    2. Open projects: File > Open project… 
+    3. When you import each project conducted a mvn install: Right click on the project > Clean and build.
+
+
 4.  **Tomcat and MySQL**:
 
     We will need to install a MySQL server so a simple option would be to install XAMPP that comes with Tomcat v7. You can also install Tomcat separately.
@@ -57,28 +73,19 @@ Follow this guide to setup IDEAS environment in your system.
 
     1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
 
-    2.  If you need, change the database settings by changing the database parameters specified by `ideas-studio > pom.xml` using properties:
+    2. Download settings.xml and place it on M2_HOME.
+
+    3.  If you need, change the database settings by changing the database parameters specified by `setting.xml` using properties:
 
    ```xml
-   <application.mysqlDB>ideas</application.mysqlDB>
-   <application.mysqlUser>user</application.mysqlUser>
-   <application.mysqlPass>password</application.mysqlPass>
+  <settings.mysqlUser>ideasAdmin</settings.mysqlUser>
+  <settings.mysqlPass>1d3454dm1n</settings.mysqlPass>
+
    ```
 
-    If you doesn't want to specify these values like a `pom.xml` properties, you can also customize these values in: `ideas-studio > src > main > webapp > WEB-INF > config > data.xml`
+    4. Create the database user with his respectively password, and give him privilege to access and modify the database.
 
-    ```xml
-    <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
-        <property name="driverClass" value="com.mysql.jdbc.Driver" />
-        <property name="jdbcUrl" value="jdbc:mysql://localhost:3306/${application.mysqlDB}" />
-        <property name="user" value="${application.mysqlUser}" />
-        <property name="password" value="${application.mysqlPass}" />
-    </bean>
-    ```
-
-    3. Create the database user with his respectively password, and give him privilege to access and modify the database.
-
-    4. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
+    5. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
 
 6.  **Deploy**:
 
@@ -88,7 +95,6 @@ Follow this guide to setup IDEAS environment in your system.
 
     2.  Add the required projects you have cloned to Tomcat server:
         * ideas-studio
-        * ideas-repo
 
     3.  We recommend you to configure your **PermGen**:
 
@@ -101,7 +107,19 @@ Follow this guide to setup IDEAS environment in your system.
 
         4.  Press "Apply".
 
-        At this point, you are ready to run Tomcat server, and deploy ideas-studio and ideas-repo.
+        (Netbeans' alternative)
+
+        1. In Netbeans, Go to Services.
+
+        2. Left click on Servers > Apache Tomcat or TomEE and right click on Properties.
+
+        3. Open ‘Platform’ tab and add into “VM Options” :
+
+            `-Xms512m -Xmx1024m -XX:MaxPermSize=256m`
+
+        4. Press "Close".
+
+        At this point, you are ready to run Tomcat server, and deploy ideas-studio.
 
     4.  Press "Start the server".
 
