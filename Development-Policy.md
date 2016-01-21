@@ -6,7 +6,6 @@ Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore
 
 ## Requirements
 
-  * **Download** `settings.xml` and place it on M2_HOME.
   * For running integration-tests: **Execute** `maven clean install` on _ideas-plaintext-language_ to have available the required module for testing.
 
 ## Developers
