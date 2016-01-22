@@ -457,7 +457,9 @@ First, you have to setup git to use the *[gitignore_global](https://github.com/i
   * **Module ID**, i.e. "iagree-template-language".
   * **Module URI**, i.e. "/ideas-iagree-template-language".
 
-5. Open a Pull Request to commit the new studio-configuration.
+5. (Writing permissions) Open a Pull Request to commit the new studio-configuration.
+
+5. (Reading permissions) Open studio-configuration on GitHub, and press edit. GitHub notify you a fork repository will be create. Modifiy studio-configuration on your fork repository and press Propose file change to create a Pull Request to commit the new studio-configuration.
 
 6. Send module WAR to release manager.
 
