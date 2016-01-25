@@ -34,7 +34,7 @@ If you've found a bug, please add it to the issue tracker. The more specific you
 
 If a bug has been reported in the forums, feel free to copy it into the issue tracker. Summarize the issue and link to the original forum posting.
 
-### First steps
+## First steps
 
 If this is your first time working with a language module, clone the repository:
 For instances, ideas-iagree-module
@@ -70,7 +70,18 @@ The following keywords will [close an issue](https://help.github.com/articles/cl
 * resolves
 * resolved
 
-### Resolving bugs
+## Idas-studio integration
+
+1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the updated module:
+  * **issue name**: "[updated module] ideas-module-<module id>".
+  * **issue description**: Include collaborator(s) account username(s) of github.
+
+2. Upload war of language module on public site, for instance Google drive.
+
+3. Close the issue on ideas-studio and indicate in issue description the url of war of language module.
+
+
+## Resolving bugs
 
 All bugs must be solved in the same way as a [feature](https://github.com/isa-group/ideas-studio/wiki/Development-Policy#new-features)
 # 
