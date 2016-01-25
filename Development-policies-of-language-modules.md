@@ -70,7 +70,7 @@ The following keywords will [close an issue](https://help.github.com/articles/cl
 * resolves
 * resolved
 
-## Idas-studio integration
+## Ideas-studio integration
 
 1. Create a [new issue](https://github.com/isa-group/ideas-studio/issues/new) containing the information of the updated module:
   * **issue name**: "[updated module] ideas-module-<module id>".
