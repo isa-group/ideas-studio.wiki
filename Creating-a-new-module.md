@@ -10,13 +10,16 @@ Simple creation process
 1. Use module [ideas-module-sample](https://github.com/isa-group/ideas-module-sample) as an example, it supports files of format: *.sample*.
 2. If we consider the language "ideas-language-sample", in *src/main/webapp/WEB-INF/classes* we will find:
   1. Directory [modes] that includes all syntax highlighters (javascript) required by Ace editor.
-  2. File [language_manifest.json] that specifies the features, operations and formats supported by the language module.
+  2. File [language_manifest.json] that specifies the features, operations and formats supported by the language module. This file also specifies the URI of the language help index page.
 3. On *ideas-language-sample/src/main/java/es.us.isa.ideas.controller.sample* you will find the controller that should be implemented with the minimal functionality. It contains 3 methods:
   1. **executeOperation():** implements analysis operations.
   2. **checkLanguage():** implements parsing to ensure that the language is well formed in terms of syntax.
   3. **convertFormat():** implements the conversion between formats of the same language, eg html-xml.
 
-All methods must be return an *AppResponse* object.
+  All methods must be return an *AppResponse* object.
+
+  Together with this controller you will find the *HelpController* that contains the **help()** method that redirects to the helpURI specified on [language_manifest.json]. The default value for this key is "/views/help/index.jsp".
+
 
 Detailed creation process (Eclipse)
 ================================
@@ -89,6 +92,10 @@ At this point we have to add the subproject to our workspace and configure it. T
                                 -   lib
                                 -   **mvc-dispatcher-servlet.xml** (5)
                                 -   **web.xml** (6)
+                         -   views
+                                -   help
+                                    -   index.jsp 
+
                 -   test
                     -   java
                     -   resources
@@ -227,7 +234,8 @@ For our example, we will design a language for file with extension **.sample**, 
     ],
     "templateProjects": null,
     "templateFiles": null,
-    "inspectorLoader": "function(loader, format) {}"
+    "inspectorLoader": "function(loader, format) {}",
+    "helpURI": "/views/help/index.jsp"
 }
 ```
 
