@@ -1,0 +1,32 @@
+<!-- This is a maven configuration file for ideas-studio configuration -->
+
+<settings>
+    <profiles>
+        <profile>
+            <id>ideas-default-settings</id>
+            <properties>
+                <settings.repo_base_uri>./ideas-repo/</settings.repo_base_uri>
+                <!-- Update the following properties with your database configuration -->
+                <settings.mysqlDB>your-database</settings.mysqlDB>
+                <settings.mysqlUser>your-database-user</settings.mysqlUser>
+                <settings.mysqlPass>your-database-password</settings.mysqlPass>
+                <!-- End of database configuration -->
+            </properties>
+        </profile>
+    </profiles>
+    <activeProfiles>
+        <activeProfile>ideas-default-settings</activeProfile>
+    </activeProfiles>
+    <servers>
+        <server>
+            <id>nexus-snapshots</id>
+            <username>juanlu</username>
+            <password>tecnico1</password>
+        </server>
+        <server>
+            <id>nexus-releases</id>
+            <username>juanlu</username>
+            <password>tecnico1</password>
+        </server>
+    </servers>
+</settings>
