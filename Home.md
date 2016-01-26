@@ -73,7 +73,7 @@ Follow this guide to setup IDEAS environment in your system.
 
     1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
 
-    2. Download settings.xml and place it on M2_HOME.
+    2. Download [settings.xml](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/settings.xml) and place it on M2_HOME.
 
     3.  If you need, change the database settings by changing the database parameters specified by `setting.xml` using properties:
 
