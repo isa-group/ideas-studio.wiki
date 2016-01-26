@@ -78,8 +78,9 @@ Follow this guide to setup IDEAS environment in your system.
     3.  If you need, change the database settings by changing the database parameters specified by `setting.xml` using properties:
 
    ```xml
-  <settings.mysqlUser>**user**</settings.mysqlUser>
-  <settings.mysqlPass>**password**</settings.mysqlPass>
+  <settings.mysqlDB>your-database</settings.mysqlDB>
+  <settings.mysqlUser>your-database-user</settings.mysqlUser>
+  <settings.mysqlPass>your-database-password</settings.mysqlPass>
 
    ```
 
