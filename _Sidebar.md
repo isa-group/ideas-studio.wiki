@@ -22,4 +22,4 @@
 * [Video tutorial (previous versions)](https://github.com/isa-group/ideas-studio/wiki/Video-tutorial)
 
 ***
-> Wiki version: **IDEAS v0.8.3**
+> Wiki version: **IDEAS v0.8.4**
