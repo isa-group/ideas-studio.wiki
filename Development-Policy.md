@@ -6,7 +6,9 @@ Add _.classpath_, _.project_ and all files under _.settings_ folder to gitignore
 
 ## Requirements
 
-  * For running integration-tests: **Execute** `maven clean install` on _ideas-plaintext-language_ to have available the required module for testing.
+  * Running integration-tests with selenium: 
+    * Build ideas-plaintext-language by executing `mvn clean install`.
+    * Download and install [chromedriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) latest version.
 
 ## Developers
 
