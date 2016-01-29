@@ -158,29 +158,6 @@ You can find the necessary information to authenticate with Facebook, Twitter an
 
 If you want to set up a social login for a new application, you will need to create social profiles in these three social applications and modify the `consumerKey` and `consumerSecret`.
 
-## Confirmation Email
-
-To register user into IDEAS using register form (without social login), an confirmation email will be sent to the user.
-
-To customize the e-mail messages, modify `ideas-studio > src > main > resources > email.properties`.
-
-You can also customize the configuration base url link sent by email modifying the **pom.xml** properties below:
-
-```xml
-<mail.link.baseURI>https://labs.isa.us.es</mail.link.baseURI>
-<mail.link.port>8181</mail.link.port>
-<mail.link.app>IDEAS</mail.link.app>
-```
-
-or by changing these values directly into the Spring bean in :
-
-```xml
-<bean class="es.us.isa.ideas.app.mail.ConstantCustomizer">
-    <property name="key" value="$confirmationUrl"/>
-    <property name="value" value="${mail.link.baseURI}:${mail.link.port}/${mail.link.app}/confirm/"/>
-</bean>
-```
-
 #  Troubleshooting
 
 ##  SSL server
