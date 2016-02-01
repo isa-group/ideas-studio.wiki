@@ -1,16 +1,3 @@
-# ************************************************************
-# Sequel Pro SQL dump
-# Versión 4096
-#
-# http://www.sequelpro.com/
-# http://code.google.com/p/sequel-pro/
-#
-# Host: 127.0.0.1 (MySQL 5.6.12)
-# Base de datos: ideas
-# Tiempo de Generación: 2014-05-07 08:38:11 +0000
-# ************************************************************
-
-
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
@@ -19,14 +6,13 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-
-# Volcado de tabla Confirmation
+# Confirmation
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `Confirmation`;
 
 CREATE TABLE `Confirmation` (
-  `id` int(11) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `version` int(11) NOT NULL,
   `confirmationCode` varchar(255) DEFAULT NULL,
   `confirmationDate` datetime DEFAULT NULL,
@@ -43,13 +29,13 @@ CREATE TABLE `Confirmation` (
 
 
 
-# Volcado de tabla Experiment
+# Experiment
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `Experiment`;
 
 CREATE TABLE `Experiment` (
-  `id` int(11) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `version` int(11) NOT NULL,
   `description` varchar(255) DEFAULT NULL,
   `experimentId` varchar(255) DEFAULT NULL,
@@ -65,7 +51,7 @@ CREATE TABLE `Experiment` (
 
 
 
-# Volcado de tabla hibernate_sequences
+# hibernate_sequences
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `hibernate_sequences`;
@@ -86,7 +72,7 @@ VALUES
 UNLOCK TABLES;
 
 
-# Volcado de tabla Researcher
+# Researcher
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `Researcher`;
@@ -102,7 +88,7 @@ CREATE TABLE `Researcher` (
   PRIMARY KEY (`id`),
   KEY `FK3C2B9D5FFC733F2f37dafa8` (`userAccount_id`),
   CONSTRAINT `FK3C2B9D5FFC733F2f37dafa8` FOREIGN KEY (`userAccount_id`) REFERENCES `UserAccount` (`id`)
- 	ON DELETE CASCADE
+   	ON DELETE CASCADE
     ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -113,13 +99,14 @@ INSERT INTO `Researcher` (`id`, `version`, `address`, `email`, `name`, `phone`, 
 VALUES
 	(1,1,'unknown','iamaguest@us.es','Guest','000',21),
 	(2,1,'unknown','demomaser@us.es','DemoMaster','000',22),
-	(3,1,'unknown','autotester@us.es','AutoTester','000',23);
+	(3,1,'unknown','autotester@us.es','AutoTester','000',23),
+	(4,1,'unknown','admin@ideas.isa.us.es','Admin','000',24);
 
 /*!40000 ALTER TABLE `Researcher` ENABLE KEYS */;
 UNLOCK TABLES;
 
 
-# Volcado de tabla SocialNetworkAccount
+# SocialNetworkAccount
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `SocialNetworkAccount`;
@@ -146,7 +133,7 @@ CREATE TABLE `SocialNetworkAccount` (
 
 
 
-# Volcado de tabla SocialNetworkConfiguration
+# SocialNetworkConfiguration
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `SocialNetworkConfiguration`;
@@ -169,8 +156,20 @@ CREATE TABLE `SocialNetworkConfiguration` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
+# Tag
+# ------------------------------------------------------------
 
-# Volcado de tabla UserAccount
+DROP TABLE IF EXISTS `Tag`;
+
+CREATE TABLE `Tag` (
+  `id` int(11) unsigned NOT NULL,
+  `version` int(11) NOT NULL,
+  `name` varchar(30) CHARACTER SET utf8 NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ;
+
+
+# UserAccount
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `UserAccount`;
@@ -191,13 +190,14 @@ INSERT INTO `UserAccount` (`id`, `version`, `password`, `username`)
 VALUES
 	(21,1,'084e0343a0486ff05530df6c705c8bb4','guest'),
 	(22,1,'1d11608a12a5a8347ae8e3577a26e001','DemoMaster'),
-	(23,1,'cfe0613e4ccf4e08bf75e712f8597f55','AutoTester');
+	(23,1,'cfe0613e4ccf4e08bf75e712f8597f55','AutoTester'),
+	(24,1,'1d11608a12a5a8347ae8e3577a26e001','admin');
 
 /*!40000 ALTER TABLE `UserAccount` ENABLE KEYS */;
 UNLOCK TABLES;
 
 
-# Volcado de tabla UserAccount_authorities
+# UserAccount_authorities
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `UserAccount_authorities`;
@@ -218,13 +218,14 @@ INSERT INTO `UserAccount_authorities` (`UserAccount_id`, `authority`)
 VALUES
 	(21,'RESEARCHER'),
 	(22,'RESEARCHER'),
-	(23,'RESEARCHER');
+	(23,'RESEARCHER'),
+	(24,'ADMIN');
 
 /*!40000 ALTER TABLE `UserAccount_authorities` ENABLE KEYS */;
 UNLOCK TABLES;
 
 
-# Volcado de tabla UserConnection
+# UserConnection
 # ------------------------------------------------------------
 
 DROP TABLE IF EXISTS `UserConnection`;
@@ -244,7 +245,42 @@ CREATE TABLE `UserConnection` (
   PRIMARY KEY (`providerId`,`providerUserId`,`userId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
+# Workspace
+# ------------------------------------------------------------
 
+DROP TABLE IF EXISTS `Workspace`;
+
+CREATE TABLE `Workspace` (
+  `id` int(11) unsigned NOT NULL,
+  `version` varchar(20)  NOT NULL,
+  `owner_id` int(11) NOT NULL,
+  `description` varchar(200) CHARACTER SET utf8 DEFAULT '""',
+  `downloads` int(11) DEFAULT '0',
+  `launches` int(11) DEFAULT '0',
+  `lastMod` datetime DEFAULT NULL,
+  `name` varchar(100)  NOT NULL DEFAULT '',
+  `origin_id` int(11) unsigned DEFAULT NULL,
+  `wsVersion` int(11) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `owner` (`owner_id`),
+  KEY `origin` (`origin_id`),
+  CONSTRAINT `origin` FOREIGN KEY (`origin_id`) REFERENCES `Workspace` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `owner` FOREIGN KEY (`owner_id`) REFERENCES `Researcher` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ;
+
+# WorkspaceTags
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `WorkspaceTags`;
+
+CREATE TABLE `WorkspaceTags` (
+  `id_ws` int(11) unsigned NOT NULL,
+  `id_tag` int(11) unsigned NOT NULL,
+  KEY `taggedWorkspaces` (`id_ws`),
+  KEY `workspaceTags` (`id_tag`),
+  CONSTRAINT `taggedWorkspaces` FOREIGN KEY (`id_ws`) REFERENCES `Workspace` (`id`),
+  CONSTRAINT `workspaceTags` FOREIGN KEY (`id_tag`) REFERENCES `Tag` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 ;
 
 
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
