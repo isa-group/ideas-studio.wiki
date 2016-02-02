@@ -17,16 +17,4 @@
     <activeProfiles>
         <activeProfile>ideas-default-settings</activeProfile>
     </activeProfiles>
-    <servers>
-        <server>
-            <id>nexus-snapshots</id>
-            <username>juanlu</username>
-            <password>tecnico1</password>
-        </server>
-        <server>
-            <id>nexus-releases</id>
-            <username>juanlu</username>
-            <password>tecnico1</password>
-        </server>
-    </servers>
 </settings>
