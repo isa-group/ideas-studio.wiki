@@ -144,7 +144,7 @@ To configure the application with a module:
 
     ```json
     {
-        languages: {
+        "languages": {
             "iagree-template-language": "/ideas-iagree-template-language"
         }
     }
