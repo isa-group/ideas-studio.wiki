@@ -49,6 +49,7 @@ Before starting, you must check that all issues belonging to this milestone are 
   * Otherwise, re-open the corresponding issue and *notify* the developer.
 2. Check if `studio-configuration.json` it's alright and update with new languages modules if necessary.
 3. Deploy both IDEAS and module wars and start the local server:
+  * Import developer TestCase into the corresponding TestSuite (Full, Core or both).
   * Execute `src/test/java/TestSuiteFull.java` JUnit class and check that everything is fine on local server.
 4. Update `CHANGELOG.txt` with the latest features and bugfixes available on the release.
 5. Update version in `ideas-studio/pom.xml`.
