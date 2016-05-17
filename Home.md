@@ -161,7 +161,7 @@ If you want to set up a social login for a new application, you will need to cre
 #  Troubleshooting
 
 ##  SSL server
-Be careful to copy and paste things on Tomcat guide, because the guide configures the server on port 8443.
+Be careful to copy and paste things on Tomcat guide, because the guide configures the server on port 8181.
 
 ##  PermGen
 
