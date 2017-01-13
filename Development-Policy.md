@@ -66,6 +66,9 @@ Before starting, you must check that all issues belonging to this milestone are 
 9. Update badges and sidebar on wiki page.
 10. *Inform* all developers about the new IDEAS release.
 
+**Troubleshooting:**
+* If you're running `releaseDeployer.sh` on Windows, set `settings.repo_base_uri` variable with the absolute path of ideas files repository (ideas-repo) before running the script. Otherwise, IDEAS will set `ideas-repo` directory on `/path/to/tomcat/bin/ideas-repo`.
+
 ### Deploying IDEAS pre-production
 
 Use releaseDeployer.sh in preproduction mode:
