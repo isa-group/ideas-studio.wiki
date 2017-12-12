@@ -17,7 +17,7 @@ ideas-repo is a java library which collects all the functionality of file manage
 
 
 ## Design
-IDEAS is designed to be deployed independently to the language modules. Each language module is a standalone web application that provide a REST API that makes use of IDEAS.
+IDEAS is designed to be deployed independently of the language modules. Each language module is a standalone web application that provides a REST API that makes use of IDEAS.
 
 # Requirements
 1. [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) JDK 6 or 7. JRE won’t work. You will need JDK for developing with Maven.Developers.
@@ -39,7 +39,7 @@ Follow this guide to setup IDEAS environment in your system.
 
     A version of the JDK (JRE is **not valid**) is required. If you don't have it yet, can [download](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and install it.
     
-    To set the use JDK instead of JRE in Eclipse:
+    To set the usage JDK instead of JRE in Eclipse:
 
     1.  Go to Eclipse preferences
     2.  In the left panel: `Java> Installed JREs`
@@ -52,7 +52,7 @@ Follow this guide to setup IDEAS environment in your system.
     2.  Import projects: 
         `Import > Maven > Maven Existing Projects`
     3.  When you import each project conducted a mvn install:
-        Right click on the `Project > Run As > Maven install`
+        Right-click on the `Project > Run As > Maven install`
 
 
 3. **Netbeans IDE**
@@ -73,18 +73,14 @@ Follow this guide to setup IDEAS environment in your system.
 
     1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
 
-    2. Download [settings.xml](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/settings.xml) and place it on user's install .m2 folder: ${user.home}/.m2/settings.xml.
+    2. Download [settings.xml](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/settings.xml) and place it on user's install .m2 folder: `${user.home}/.m2/settings.xml`.
 
     3.  If you need, change the database settings by changing the database parameters specified by `setting.xml` using properties:
+  `<settings.mysqlDB>your-database</settings.mysqlDB>`
+  `<settings.mysqlUser>your-database-user</settings.mysqlUser>`
+  `<settings.mysqlPass>your-database-password</settings.mysqlPass>`
 
-   ```xml
-  <settings.mysqlDB>your-database</settings.mysqlDB>
-  <settings.mysqlUser>your-database-user</settings.mysqlUser>
-  <settings.mysqlPass>your-database-password</settings.mysqlPass>
-
-   ```
-
-    4. Create the database user with his respectively password, and give him privilege to access and modify the database.
+    4. Create the database user with the hirespectively password, and give him privilege to access and modify the database.
 
     5. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
 
@@ -200,7 +196,7 @@ You can solve it by:
 2.  Click on `Clean Tomcat Directory`.
 3.  Right-click on Eclipse embedded server again and click on `Clean ...`.
 
-## Projects problems
+## Projects problems
 
 If the project isn't recognize as a web project, please, check if the `Project Facet` is correctly configured. To do that:
 
