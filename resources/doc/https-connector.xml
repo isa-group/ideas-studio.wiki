@@ -1,0 +1,1 @@
+<Connector SSLEnabled="true" clientAuth="false" keystoreFile="<path>\.keystore" keystorePass="changeit" maxThreads="200" port="8181" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true" sslProtocol="TLS" />
