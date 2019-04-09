@@ -59,70 +59,34 @@ Follow this guide to setup IDEAS environment in your system.
     2. Open projects: File > Open project… 
     3. When you import each project conducted a mvn install: Right click on the project > Clean and build.
 
-5. **Database configuration**:
+4. **Database configuration**:
 
-To switch between MySQL and H2 you have to comment/uncomment some lines in the file `src/main/resources/application.properties`. The MySQL lines are 4-9 and the H2 ones 12-20. Comment the block of lines you won't use and uncomment the ones you'll use.
+    To switch between MySQL and H2 you have to comment/uncomment some lines in the file `src > main > resources > application.properties`. The MySQL lines are 4-9 and the H2 ones 12-20. Comment the block of lines you won't use and uncomment the ones you'll use.
 
-If you use MySQL:
+    If you use MySQL:
 
-1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
+    1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
 
-2. Set the following ENV variables. The project will look for them automatically and use for connecting to the database:
-```
-DB_URL=localhost
-DB_PORT=3306
-DB_NAME=ideas
-DB_USER=user
-DB_PASSWORD=password
-```
+    2. Set the following ENV variables. The project will look for them automatically and use for connecting to the database:
+    ```
+    DB_URL=localhost
+    DB_PORT=3306
+    DB_NAME=ideas
+    DB_USER=user
+    DB_PASSWORD=password
+    ```
 
-3. Create the database user with the password you specified in the DB_PASSWORD variable, and give him privilege to access and modify the database.
+    3. Create the database user with the password you specified in the DB_PASSWORD variable, and give him privilege to access and modify the database.
 
-5. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
+    4. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
 
-6.  **Deploy**:
+    If you want to use H2. You have to access the browser console at [http://localhost:8080/h2-console/](). Connect to ideas database using `sa` as username and no password. Then you need to create the database basic schema running the [ideas_h2_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_h2_dump.sql)
 
-    To deploy the application, you need to:
+5.  **Deploy**:
 
-    1.  Create a Tomcat server on Eclipse, if it is the first time, you will need to reference Tomcat installation path.
-
-    2.  Add the required projects you have cloned to Tomcat server:
-        * ideas-studio
-
-    3.  We recommend you to configure your **PermGen**:
-
-        1.  In Eclipse, go to `Run > Run Configurations`
-        2.  Select Tomcat server.
-
-        3.  Open "Arguments" tab and add into "VM arguments":
-
-            `-Xms512m -Xmx1024m -XX:MaxPermSize=256m`
-
-        4.  Press "Apply".
-
-        (Netbeans' alternative)
-
-        1. In Netbeans, Go to Services.
-
-        2. Left click on Servers > Apache Tomcat or TomEE and right click on Properties.
-
-        3. Open ‘Platform’ tab and add into “VM Options” :
-
-            `-Xms512m -Xmx1024m -XX:MaxPermSize=256m`
-
-        4. Press "Close".
-
-        At this point, you are ready to run Tomcat server, and deploy ideas-studio.
-
-    4.  Press "Start the server".
-
-    5.  Once the server was successfully deployed, access `https://localhost:8181/IDEAS` to view the application workbench.
+    To deploy the application, you need to install all the dependencies and run the file at `src > main > java > es > us > isa > ideas > app > IdeasStudioApplication.java` and Spring Boot will create an embedded tomcat server. Once the application has finished deploying, you could access it at [http://localhost:8080]().
 
 # Configuration
-
-## Database
-
-The expected configuration for the database is specified in the `ideas-studio > src > main > resources > META-INF > persistence.xml`. The first time you execute IDEAS you can uncomment generation lines to create the tables in the database, or import the [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql) into the database.
 
 ## Language module
 
@@ -146,27 +110,11 @@ To configure the application with a module:
 
 ## Login Social
 
-You can find the necessary information to authenticate with Facebook, Twitter and Google in the `ideas-studio > src > main > resources > social.properties` file. They are configured to work with IDEAS APIs by default.
+You can find the necessary information to authenticate with Facebook, Twitter and Google in the `ideas-studio > src > main > resources > application.properties` file. They are configured to work with IDEAS APIs by default.
 
-If you want to set up a social login for a new application, you will need to create social profiles in these three social applications and modify the `consumerKey` and `consumerSecret`.
+If you want to set up a social login for a new application, you will need to create social profiles in that  application and add the properties with the name `[network].consumerKey` and `[network].consumerSecret`.
 
 #  Troubleshooting
-
-##  SSL server
-Be careful to copy and paste things on Tomcat guide, because the guide configures the server on port 8181.
-
-##  PermGen
-
-To Solve this failure: 
-
-1.  In Eclipse, to go `Run Configurations`.
-2.  Select the Tomcat server.
-3.  Open the arguments tab.
-4.  In the "VM arguments" section add the following line:
-
-    `-Xms512m -Xmx1024m -XX: MaxPermSize = 256m`
-
-5.  Click on "Apply" and re-launch the server.
 
 ##  Denied user access
 
