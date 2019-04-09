@@ -20,10 +20,9 @@ ideas-repo is a java library which collects all the functionality of file manage
 IDEAS is designed to be deployed independently of the language modules. Each language module is a standalone web application that provides a REST API that makes use of IDEAS.
 
 # Requirements
-1. [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) JDK 6 or 7. JRE won’t work. You will need JDK for developing with Maven.Developers.
+1. [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) JDK 7 or 8. JRE won’t work. You will need JDK for developing with Maven.Developers.
 2. [Eclipse](http://www.eclipse.org/downloads/) for Java EE or [Netbeans IDE](https://netbeans.org/downloads/)
-3. Tomcat 7 (**don't** use a higher or lower version). You can also use [XAMPP](https://www.apachefriends.org/es/download.html) if you are using Windows.
-4. MySQL. You can use [XAMPP](https://www.apachefriends.org/es/download.html).
+4. MySQL. You can use [XAMPP](https://www.apachefriends.org/es/download.html). Or you can use H2 as a memory database. If you use H2 you don't need to install anything.
 5. [SourceTree](https://www.sourcetreeapp.com/).
 
 # Installation
@@ -60,29 +59,26 @@ Follow this guide to setup IDEAS environment in your system.
     2. Open projects: File > Open project… 
     3. When you import each project conducted a mvn install: Right click on the project > Clean and build.
 
-
-4.  **Tomcat and MySQL**:
-
-    We will need to install a MySQL server so a simple option would be to install XAMPP that comes with Tomcat v7. You can also install Tomcat separately.
-
-    You need to configure the server to work under **SSL** on port 8181, because IDEAS uses https protocol. To do this, follow the "Quick Start" guide as follows: https://tomcat.apache.org/tomcat-7.0-doc/ssl-howto.html
-
-    **Note**: Important: Avoid having to configure more advanced settings and use the password "changeit" for both the certificate and keys store.
-
 5. **Database configuration**:
 
-    1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
+To switch between MySQL and H2 you have to comment/uncomment some lines in the file `src/main/resources/application.properties`. The MySQL lines are 4-9 and the H2 ones 12-20. Comment the block of lines you won't use and uncomment the ones you'll use.
 
-    2. Download [settings.xml](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/settings.xml) and place it on user's install .m2 folder: `${user.home}/.m2/settings.xml`.
+If you use MySQL:
 
-    3.  If you need, change the database settings by changing the database parameters specified by `setting.xml` using properties:
-  `<settings.mysqlDB>your-database</settings.mysqlDB>`
-  `<settings.mysqlUser>your-database-user</settings.mysqlUser>`
-  `<settings.mysqlPass>your-database-password</settings.mysqlPass>`
+1.  Create a database with the example name "ideas" or any other you want, and give it a user account privilege, in our example we will use "user" and "password". ideas-studio is configured by default with these example values.
 
-    4. Create the database user with the hirespectively password, and give him privilege to access and modify the database.
+2. Set the following ENV variables. The project will look for them automatically and use for connecting to the database:
+```
+DB_URL=localhost
+DB_PORT=3306
+DB_NAME=ideas
+DB_USER=user
+DB_PASSWORD=password
+```
 
-    5. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
+3. Create the database user with the password you specified in the DB_PASSWORD variable, and give him privilege to access and modify the database.
+
+5. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
 
 6.  **Deploy**:
 
