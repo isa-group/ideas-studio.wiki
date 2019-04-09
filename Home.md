@@ -80,11 +80,11 @@ Follow this guide to setup IDEAS environment in your system.
 
     4. Create ideas database basic schema by importing [ideas_db_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_db_dump.sql).
 
-    If you want to use H2. You have to access the browser console at [http://localhost:8080/h2-console/](). Connect to ideas database using `sa` as username and no password. Then you need to create the database basic schema running the [ideas_h2_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_h2_dump.sql)
+    If you want to use H2. You have to access the browser console at [http://localhost:8080/h2-console/](http://localhost:8080/h2-console/). Connect to ideas database using `sa` as username and no password. Then you need to create the database basic schema running the [ideas_h2_dump.sql](https://raw.githubusercontent.com/wiki/isa-group/ideas-studio/resources/doc/ideas_h2_dump.sql)
 
 5.  **Deploy**:
 
-    To deploy the application, you need to install all the dependencies and run the file at `src > main > java > es > us > isa > ideas > app > IdeasStudioApplication.java` and Spring Boot will create an embedded tomcat server. Once the application has finished deploying, you could access it at [http://localhost:8080]().
+    To deploy the application, you need to install all the dependencies and run the file at `src > main > java > es > us > isa > ideas > app > IdeasStudioApplication.java` and Spring Boot will create an embedded tomcat server. Once the application has finished deploying, you could access it at [http://localhost:8080](http://localhost:8080).
 
 # Configuration
 
